@@ -1,0 +1,5 @@
+#!/bin/sh
+# Public trial on Vercel: builds the web and brings the database up to date. Needs DATABASE_URL.
+set -e
+npm --prefix apps/web run build
+CAUCE_DEMO=1 CAUCE_DATA_DIR="$(mktemp -d)" uv run --no-dev --extra server python apps/server/manage.py migrate --noinput

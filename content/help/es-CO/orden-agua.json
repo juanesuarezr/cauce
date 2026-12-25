@@ -1,0 +1,47 @@
+{
+  "id": "orden-agua",
+  "version": 1,
+  "reviewed": "2026-12-25",
+  "routes": [
+    "/trabajo/ordenes",
+    "/trabajo/ordenes/:id",
+    "/trabajo/cotizaciones",
+    "/trabajo/cotizaciones/:id"
+  ],
+  "roles": [],
+  "title": "Registrar una orden de agua",
+  "purpose": "Sigue las muestras desde la llegada hasta el cobro y separa quién paga cada novedad.",
+  "needs": [
+    "La cotización aprobada o la solicitud del proyecto.",
+    "Los códigos de las muestras."
+  ],
+  "steps": [
+    {
+      "text": "Crea la orden y trae los conceptos aprobados.",
+      "target": "crear"
+    },
+    {
+      "text": "Registra los códigos, uno por línea o con escáner.",
+      "target": "accion-principal"
+    },
+    {
+      "text": "Anota las novedades y decide quién las paga."
+    },
+    {
+      "text": "Abre «Qué se cobra» para ver lo que puedes facturar."
+    }
+  ],
+  "example": "Diez muestras a $300.000 son $3.000.000. Un metal adicional aprobado suma $200.000. Repetir un ensayo por un error propio no se cobra.",
+  "after": "Los costos quedan en la orden. Una orden interna pasa su costo al proyecto y no crea otra venta.",
+  "missing": "Deja la decisión pendiente y pide la aprobación escrita del cliente.",
+  "who": "Laboratorio registra. Calidad autoriza el informe.",
+  "synonyms": [
+    "muestra",
+    "ensayo",
+    "laboratorio",
+    "análisis",
+    "paquete",
+    "repetición",
+    "vertimiento"
+  ]
+}

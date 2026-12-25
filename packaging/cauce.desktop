@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Cauce
+Comment=Operación y contabilidad en tu equipo
+Exec=/opt/cauce/cauce
+Icon=cauce
+Categories=Office;Finance;
+Terminal=false

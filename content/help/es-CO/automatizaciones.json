@@ -1,0 +1,38 @@
+{
+  "id": "automatizaciones",
+  "version": 1,
+  "reviewed": "2026-12-25",
+  "routes": [
+    "/automatizaciones"
+  ],
+  "roles": [],
+  "title": "Crear una regla",
+  "purpose": "Prepara trabajo repetido sin quitarte la decisión.",
+  "needs": [
+    "Saber qué evento la inicia y qué debe pasar."
+  ],
+  "steps": [
+    {
+      "text": "Elige cuándo empieza la regla."
+    },
+    {
+      "text": "Agrega condiciones si hacen falta."
+    },
+    {
+      "text": "Prueba con tus datos y mira a cuántos registros afecta."
+    },
+    {
+      "text": "Guárdala y actívala."
+    }
+  ],
+  "example": "Cuando un gasto se envía a revisión y supera $5.000.000, se crea un pendiente para gerencia.",
+  "after": "La regla actúa sobre registros nuevos y anota cada resultado.",
+  "missing": "Déjala como borrador.",
+  "who": "Quien administra la empresa.",
+  "synonyms": [
+    "regla",
+    "recordatorio",
+    "aviso",
+    "automático"
+  ]
+}

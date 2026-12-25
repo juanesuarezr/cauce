@@ -1,0 +1,48 @@
+[project]
+name = "cauce"
+version = "0.1.0"
+description = "Operación y contabilidad local para firmas colombianas de servicios técnicos"
+requires-python = ">=3.13,<3.14"
+license = "AGPL-3.0-only"
+dependencies = [
+  "django>=5.2,<5.3",
+  "djangorestframework",
+  "drf-spectacular",
+  "waitress",
+  "whitenoise",
+  "defusedxml",
+  "pypdf",
+  "openpyxl",
+  "reportlab",
+  "cryptography",
+  "platformdirs",
+]
+[project.optional-dependencies]
+server = ["psycopg[binary]"]
+[dependency-groups]
+dev = [
+    "pytest",
+    "pytest-django",
+    "hypothesis",
+    "ruff",
+    "pyinstaller",
+    "pip-audit",
+    "pip-licenses",
+    "psycopg[binary]",
+    "pytest-xdist>=3.9.0",
+]
+[tool.uv]
+package = false
+[tool.pytest.ini_options]
+pythonpath = ["apps/server", "apps/desktop"]
+testpaths = ["tests"]
+addopts = "-n 6 --no-migrations"  # test_operations.py runs the real migrations on their own
+filterwarnings = ["ignore::DeprecationWarning"]
+[tool.ruff]
+line-length = 120
+extend-exclude = ["apps/server/*/migrations", "spec/verificar.py"]
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "DJ"]
+ignore = ["E501", "S101", "DJ008", "B008", "DJ001", "DJ012"]
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S"]

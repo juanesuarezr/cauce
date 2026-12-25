@@ -1,0 +1,42 @@
+# Team server: application, worker, PostgreSQL and HTTPS. By default it only answers on this computer.
+name: cauce
+x-app: &app
+  build: .
+  image: cauce:local
+  restart: unless-stopped
+  environment: &env
+    DATABASE_URL: postgresql://cauce:${POSTGRES_PASSWORD:?Copia .env.example como .env y completa las claves}@db:5432/cauce
+    CAUCE_SECRET_KEY: ${CAUCE_SECRET_KEY:?Completa CAUCE_SECRET_KEY en .env}
+    CAUCE_ALLOWED_HOSTS: ${CAUCE_HOST:-localhost},127.0.0.1
+    CAUCE_TRUSTED_ORIGINS: https://${CAUCE_HOST:-localhost}:8443,https://${CAUCE_HOST:-localhost}
+  volumes: [datos:/datos]
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: [ALL]
+services:
+  db:
+    image: postgres:18
+    restart: unless-stopped
+    environment: { POSTGRES_USER: cauce, POSTGRES_DB: cauce, POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}" }
+    volumes: [base:/var/lib/postgresql]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U cauce"], interval: 5s, retries: 20 }
+  migrate:
+    <<: *app
+    restart: "no"
+    command: python apps/server/manage.py migrate --noinput
+    depends_on: { db: { condition: service_healthy } }
+  app:
+    <<: *app
+    depends_on: { migrate: { condition: service_completed_successfully } }
+    healthcheck: { test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/ready')"], interval: 10s, retries: 10 }
+  worker:
+    <<: *app
+    command: python apps/server/manage.py worker
+    depends_on: { migrate: { condition: service_completed_successfully } }
+  https:
+    image: caddy:2
+    restart: unless-stopped
+    environment: { CAUCE_HOST: "${CAUCE_HOST:-localhost}" }
+    ports: ["${CAUCE_BIND:-127.0.0.1}:8443:8443"]
+    volumes: ["./deploy/Caddyfile:/etc/caddy/Caddyfile:ro", "certificados:/data"]
+    depends_on: { app: { condition: service_healthy } }
+volumes: { datos: {}, base: {}, certificados: {} }

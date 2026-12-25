@@ -1,0 +1,17 @@
+.venv
+node_modules
+.git
+.github
+.datos*
+.env*
+*.sqlite3*
+*.cauce
+build
+dist
+docs
+tests
+deploy
+packaging
+test-results
+playwright-report
+PROMPT_MAESTRO.md

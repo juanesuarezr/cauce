@@ -1,0 +1,121 @@
+name: Comprobaciones
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions: { contents: read }
+concurrency: { group: "${{ github.workflow }}-${{ github.ref }}", cancel-in-progress: true }
+env: { UV_VERSION: "0.12.5", NODE: "22" }
+
+jobs:
+  firma:
+    if: github.event_name == 'pull_request' && github.event.pull_request.user.login != 'dependabot[bot]'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { fetch-depth: 0, persist-credentials: false }
+      - name: Cada commit declara su origen (git commit -s)
+        env: { BASE: "${{ github.event.pull_request.base.sha }}", HEAD: "${{ github.event.pull_request.head.sha }}" }
+        run: |
+          for c in $(git rev-list --no-merges "$BASE..$HEAD"); do
+            git show -s --format=%B "$c" | grep -qE '^Signed-off-by: .+ <.+@.+>' || { echo "Falta la firma en $c. Usa: git rebase --signoff origin/main"; falta=1; }
+          done
+          exit "${falta:-0}"
+
+  estatico:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: "${{ env.NODE }}", cache: npm, cache-dependency-path: apps/web/package-lock.json }
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with: { version: "${{ env.UV_VERSION }}" }
+      - run: uv lock --check
+      - run: scripts/check
+      - run: npm --prefix apps/web test
+      # CVE-2026-137940: Pillow's ImageMath, which Cauce never calls. Remove when Pillow publishes the fix.
+      - run: uv run --no-sync pip-audit --skip-editable --ignore-vuln CVE-2026-137940
+      - run: npm --prefix apps/web audit --audit-level=high
+
+  dominio:
+    runs-on: ubuntu-24.04
+    strategy: { fail-fast: false, matrix: { base: [sqlite, postgresql] } }
+    services:
+      db:
+        image: postgres:18
+        env: { POSTGRES_USER: cauce, POSTGRES_DB: cauce, POSTGRES_HOST_AUTH_METHOD: trust }
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U cauce" --health-interval 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with: { version: "${{ env.UV_VERSION }}" }
+      - run: uv sync --frozen --all-extras
+      - run: uv run --no-sync python scripts/plantilla.py
+      - name: Herramientas de PostgreSQL 18 para las copias
+        if: matrix.base == 'postgresql'
+        run: |
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo apt-get install -y --no-install-recommends postgresql-client-18
+          echo "DATABASE_URL=postgresql://cauce@127.0.0.1:5432/cauce" >> "$GITHUB_ENV"
+          echo "/usr/lib/postgresql/18/bin" >> "$GITHUB_PATH"
+      - run: uv run --no-sync pytest -q -n 4
+
+  secretos:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { fetch-depth: 0, persist-credentials: false }
+      - uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}", GITLEAKS_ENABLE_COMMENTS: "false" }
+
+  # Builds each package on its own system and runs the whole stories against it. Nothing is published.
+  paquete:
+    strategy: { fail-fast: false, matrix: { os: [macos-15, windows-2025, ubuntu-24.04] } }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: "${{ env.NODE }}", cache: npm, cache-dependency-path: apps/web/package-lock.json }
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with: { version: "${{ env.UV_VERSION }}" }
+      - if: runner.os == 'Windows'
+        run: choco install innosetup --no-progress -y
+      - if: runner.os == 'Windows'
+        shell: pwsh
+        run: ./scripts/package.ps1
+      - if: runner.os != 'Windows'
+        run: scripts/package
+      - run: npx --prefix apps/web playwright install --with-deps chromium
+      - name: Historias completas sobre el paquete
+        shell: bash
+        working-directory: apps/web
+        run: |
+          case "$RUNNER_OS" in
+            macOS) export CAUCE_APP="$GITHUB_WORKSPACE/dist/Cauce.app/Contents/MacOS/cauce" ;;
+            Windows) export CAUCE_APP="$(cygpath -w "$GITHUB_WORKSPACE/dist/cauce/cauce.exe")" ;;
+            *) export CAUCE_APP="$GITHUB_WORKSPACE/dist/cauce/cauce" ;;
+          esac
+          npx playwright test --project=chromium
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: cauce-${{ runner.os }}
+          path: |
+            dist/Cauce-*
+            THIRD_PARTY_NOTICES.md
+          retention-days: 7
+
+  servidor:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - name: Levantar y comprobar por HTTPS
+        run: |
+          printf 'POSTGRES_PASSWORD=%s\nCAUCE_SECRET_KEY=%s\n' "$(openssl rand -hex 24)" "$(openssl rand -hex 48)" > .env
+          docker compose up --build --detach --wait --wait-timeout 300
+          curl --fail --insecure --retry 10 --retry-all-errors https://localhost:8443/api/v1/ready
+      - if: always()
+        run: docker compose logs --tail 80 && docker compose down

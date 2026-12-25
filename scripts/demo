@@ -1,0 +1,5 @@
+#!/bin/sh
+# Runs the finished app with a separate demo folder. Choose «Practicar con un ejemplo».
+. "$(dirname "$0")/_entorno.sh"
+interfaz; plantilla
+CAUCE_DATA_DIR="$PWD/.datos-demo" exec $PY apps/desktop/cauce_desktop.py "$@"

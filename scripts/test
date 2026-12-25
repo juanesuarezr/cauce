@@ -1,0 +1,7 @@
+#!/bin/sh
+# All automatic tests. The browser ones need: npx --prefix apps/web playwright install chromium webkit
+. "$(dirname "$0")/_entorno.sh"
+interfaz; plantilla
+$PY -m pytest -q "$@"
+npm --prefix apps/web test --silent
+npm --prefix apps/web run e2e --silent

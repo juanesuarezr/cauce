@@ -1,0 +1,46 @@
+{
+  "id": "cobrar-proyecto",
+  "version": 1,
+  "reviewed": "2026-12-25",
+  "routes": [
+    "/trabajo/actas",
+    "/trabajo/actas/:id",
+    "/trabajo/proyectos",
+    "/trabajo/proyectos/:id"
+  ],
+  "roles": [],
+  "title": "Cobrar el avance de un proyecto",
+  "purpose": "El acta reúne lo ejecutado y calcula cuánto cobras y cuánto llega al banco.",
+  "needs": [
+    "El contrato y sus cambios firmados.",
+    "Las cantidades o el valor del periodo."
+  ],
+  "steps": [
+    {
+      "text": "Abre el proyecto y pulsa «Preparar un acta de cobro».",
+      "target": "accion-principal"
+    },
+    {
+      "text": "Escribe el periodo y el valor antes de IVA."
+    },
+    {
+      "text": "Revisa el anticipo y las retenciones que descuenta el cliente."
+    },
+    {
+      "text": "Envía el acta a validación.",
+      "target": "accion-principal"
+    }
+  ],
+  "example": "Cobras $30.000.000 más $5.700.000 de IVA. Descuentan $6.000.000 de anticipo, $1.800.000 de renta, $200.000 de ICA y $1.500.000 de garantía. Debe llegar $26.200.000.",
+  "after": "Otra persona valida el avance. Después puedes crear el borrador de factura.",
+  "missing": "Guarda el acta en borrador y pide el dato a la supervisión del contrato.",
+  "who": "Dirección del proyecto valida. Contabilidad factura.",
+  "synonyms": [
+    "acta",
+    "corte",
+    "avance",
+    "anticipo",
+    "interventoría",
+    "cuenta de cobro"
+  ]
+}

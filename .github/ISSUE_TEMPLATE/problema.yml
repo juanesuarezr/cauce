@@ -1,0 +1,9 @@
+name: Algo no funciona
+description: Un error al usar Cauce
+body:
+  - type: markdown
+    attributes: { value: "No incluyas facturas, nombres, NIT, cuentas ni capturas con datos reales. Repite el problema con los datos de práctica." }
+  - { type: textarea, id: pasos, attributes: { label: "Qué hiciste, paso a paso" }, validations: { required: true } }
+  - { type: textarea, id: esperado, attributes: { label: "Qué esperabas y qué ocurrió" }, validations: { required: true } }
+  - { type: input, id: version, attributes: { label: "Versión de Cauce y sistema operativo", description: "Está en Más › Conexiones y diagnóstico" }, validations: { required: true } }
+  - { type: input, id: soporte, attributes: { label: "Identificador de soporte", description: "Aparece bajo el error" } }

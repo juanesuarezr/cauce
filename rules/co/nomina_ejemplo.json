@@ -1,0 +1,470 @@
+{
+ "note": "Valores ficticios para practicar. Ninguno acredita una tarifa vigente.",
+ "rules": [
+  {
+   "key": "payroll.transport",
+   "number": "ejemplo-1",
+   "title": "Auxilio de transporte",
+   "jurisdiction": "Ejemplo",
+   "authority": "Cauce, conjunto de práctica",
+   "section": "Valor de ejemplo, no es una tarifa vigente",
+   "valid_from": "2025-01-01",
+   "valid_to": null,
+   "status": "example",
+   "requires": [
+    "salary",
+    "days"
+   ],
+   "applies": {},
+   "formula": {
+    "if": [
+     {
+      "lte": [
+       {
+        "var": "salary"
+       },
+       {
+        "num": "3000000"
+       }
+      ]
+     },
+     {
+      "mul": [
+       {
+        "num": "200000"
+       },
+       {
+        "div": [
+         {
+          "var": "days"
+         },
+         {
+          "num": "30"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "num": "0"
+     }
+    ]
+   },
+   "rounding": "peso",
+   "exceptions": "Solo para practicar. Una empresa real necesita su propia versión con fuente oficial validada.",
+   "examples": [
+    {
+     "facts": {
+      "salary": "2999999",
+      "days": "30"
+     },
+     "result": "200000",
+     "applies": true
+    },
+    {
+     "facts": {
+      "salary": "3000000",
+      "days": "15"
+     },
+     "result": "100000",
+     "applies": true
+    },
+    {
+     "facts": {
+      "salary": "3000001",
+      "days": "30"
+     },
+     "result": "0",
+     "applies": true
+    }
+   ]
+  },
+  {
+   "key": "payroll.health_employee",
+   "number": "ejemplo-1",
+   "title": "Salud de la persona",
+   "jurisdiction": "Ejemplo",
+   "authority": "Cauce, conjunto de práctica",
+   "section": "Valor de ejemplo, no es una tarifa vigente",
+   "valid_from": "2025-01-01",
+   "valid_to": null,
+   "status": "example",
+   "requires": [
+    "base"
+   ],
+   "applies": {},
+   "formula": {
+    "mul": [
+     {
+      "var": "base"
+     },
+     {
+      "num": "0.04"
+     }
+    ]
+   },
+   "rounding": "peso",
+   "exceptions": "Solo para practicar. Una empresa real necesita su propia versión con fuente oficial validada.",
+   "examples": [
+    {
+     "facts": {
+      "base": "1000000"
+     },
+     "result": "40000",
+     "applies": true
+    }
+   ]
+  },
+  {
+   "key": "payroll.pension_employee",
+   "number": "ejemplo-1",
+   "title": "Pensión de la persona",
+   "jurisdiction": "Ejemplo",
+   "authority": "Cauce, conjunto de práctica",
+   "section": "Valor de ejemplo, no es una tarifa vigente",
+   "valid_from": "2025-01-01",
+   "valid_to": null,
+   "status": "example",
+   "requires": [
+    "base"
+   ],
+   "applies": {},
+   "formula": {
+    "mul": [
+     {
+      "var": "base"
+     },
+     {
+      "num": "0.04"
+     }
+    ]
+   },
+   "rounding": "peso",
+   "exceptions": "Solo para practicar. Una empresa real necesita su propia versión con fuente oficial validada.",
+   "examples": [
+    {
+     "facts": {
+      "base": "1000000"
+     },
+     "result": "40000",
+     "applies": true
+    }
+   ]
+  },
+  {
+   "key": "payroll.health_employer",
+   "number": "ejemplo-1",
+   "title": "Salud de la empresa",
+   "jurisdiction": "Ejemplo",
+   "authority": "Cauce, conjunto de práctica",
+   "section": "Valor de ejemplo, no es una tarifa vigente",
+   "valid_from": "2025-01-01",
+   "valid_to": null,
+   "status": "example",
+   "requires": [
+    "base"
+   ],
+   "applies": {},
+   "formula": {
+    "mul": [
+     {
+      "var": "base"
+     },
+     {
+      "num": "0.085"
+     }
+    ]
+   },
+   "rounding": "peso",
+   "exceptions": "Solo para practicar. Una empresa real necesita su propia versión con fuente oficial validada.",
+   "examples": [
+    {
+     "facts": {
+      "base": "1000000"
+     },
+     "result": "85000",
+     "applies": true
+    }
+   ]
+  },
+  {
+   "key": "payroll.pension_employer",
+   "number": "ejemplo-1",
+   "title": "Pensión de la empresa",
+   "jurisdiction": "Ejemplo",
+   "authority": "Cauce, conjunto de práctica",
+   "section": "Valor de ejemplo, no es una tarifa vigente",
+   "valid_from": "2025-01-01",
+   "valid_to": null,
+   "status": "example",
+   "requires": [
+    "base"
+   ],
+   "applies": {},
+   "formula": {
+    "mul": [
+     {
+      "var": "base"
+     },
+     {
+      "num": "0.12"
+     }
+    ]
+   },
+   "rounding": "peso",
+   "exceptions": "Solo para practicar. Una empresa real necesita su propia versión con fuente oficial validada.",
+   "examples": [
+    {
+     "facts": {
+      "base": "1000000"
+     },
+     "result": "120000",
+     "applies": true
+    }
+   ]
+  },
+  {
+   "key": "payroll.family_fund",
+   "number": "ejemplo-1",
+   "title": "Caja de compensación",
+   "jurisdiction": "Ejemplo",
+   "authority": "Cauce, conjunto de práctica",
+   "section": "Valor de ejemplo, no es una tarifa vigente",
+   "valid_from": "2025-01-01",
+   "valid_to": null,
+   "status": "example",
+   "requires": [
+    "base"
+   ],
+   "applies": {},
+   "formula": {
+    "mul": [
+     {
+      "var": "base"
+     },
+     {
+      "num": "0.04"
+     }
+    ]
+   },
+   "rounding": "peso",
+   "exceptions": "Solo para practicar. Una empresa real necesita su propia versión con fuente oficial validada.",
+   "examples": [
+    {
+     "facts": {
+      "base": "1000000"
+     },
+     "result": "40000",
+     "applies": true
+    }
+   ]
+  },
+  {
+   "key": "payroll.severance",
+   "number": "ejemplo-1",
+   "title": "Cesantías",
+   "jurisdiction": "Ejemplo",
+   "authority": "Cauce, conjunto de práctica",
+   "section": "Valor de ejemplo, no es una tarifa vigente",
+   "valid_from": "2025-01-01",
+   "valid_to": null,
+   "status": "example",
+   "requires": [
+    "base"
+   ],
+   "applies": {},
+   "formula": {
+    "mul": [
+     {
+      "var": "base"
+     },
+     {
+      "num": "0.0833"
+     }
+    ]
+   },
+   "rounding": "peso",
+   "exceptions": "Solo para practicar. Una empresa real necesita su propia versión con fuente oficial validada.",
+   "examples": [
+    {
+     "facts": {
+      "base": "1000000"
+     },
+     "result": "83300",
+     "applies": true
+    }
+   ]
+  },
+  {
+   "key": "payroll.severance_interest",
+   "number": "ejemplo-1",
+   "title": "Intereses a las cesantías",
+   "jurisdiction": "Ejemplo",
+   "authority": "Cauce, conjunto de práctica",
+   "section": "Valor de ejemplo, no es una tarifa vigente",
+   "valid_from": "2025-01-01",
+   "valid_to": null,
+   "status": "example",
+   "requires": [
+    "base"
+   ],
+   "applies": {},
+   "formula": {
+    "mul": [
+     {
+      "var": "base"
+     },
+     {
+      "num": "0.01"
+     }
+    ]
+   },
+   "rounding": "peso",
+   "exceptions": "Solo para practicar. Una empresa real necesita su propia versión con fuente oficial validada.",
+   "examples": [
+    {
+     "facts": {
+      "base": "1000000"
+     },
+     "result": "10000",
+     "applies": true
+    }
+   ]
+  },
+  {
+   "key": "payroll.service_bonus",
+   "number": "ejemplo-1",
+   "title": "Prima de servicios",
+   "jurisdiction": "Ejemplo",
+   "authority": "Cauce, conjunto de práctica",
+   "section": "Valor de ejemplo, no es una tarifa vigente",
+   "valid_from": "2025-01-01",
+   "valid_to": null,
+   "status": "example",
+   "requires": [
+    "base"
+   ],
+   "applies": {},
+   "formula": {
+    "mul": [
+     {
+      "var": "base"
+     },
+     {
+      "num": "0.0833"
+     }
+    ]
+   },
+   "rounding": "peso",
+   "exceptions": "Solo para practicar. Una empresa real necesita su propia versión con fuente oficial validada.",
+   "examples": [
+    {
+     "facts": {
+      "base": "1000000"
+     },
+     "result": "83300",
+     "applies": true
+    }
+   ]
+  },
+  {
+   "key": "payroll.vacation",
+   "number": "ejemplo-1",
+   "title": "Vacaciones",
+   "jurisdiction": "Ejemplo",
+   "authority": "Cauce, conjunto de práctica",
+   "section": "Valor de ejemplo, no es una tarifa vigente",
+   "valid_from": "2025-01-01",
+   "valid_to": null,
+   "status": "example",
+   "requires": [
+    "base"
+   ],
+   "applies": {},
+   "formula": {
+    "mul": [
+     {
+      "var": "base"
+     },
+     {
+      "num": "0.0417"
+     }
+    ]
+   },
+   "rounding": "peso",
+   "exceptions": "Solo para practicar. Una empresa real necesita su propia versión con fuente oficial validada.",
+   "examples": [
+    {
+     "facts": {
+      "base": "1000000"
+     },
+     "result": "41700",
+     "applies": true
+    }
+   ]
+  },
+  {
+   "key": "payroll.risk",
+   "number": "ejemplo-1",
+   "title": "Riesgos laborales",
+   "jurisdiction": "Ejemplo",
+   "authority": "Cauce, conjunto de práctica",
+   "section": "Valor de ejemplo, no es una tarifa vigente",
+   "valid_from": "2025-01-01",
+   "valid_to": null,
+   "status": "example",
+   "requires": [
+    "base",
+    "risk_class"
+   ],
+   "applies": {},
+   "formula": {
+    "mul": [
+     {
+      "var": "base"
+     },
+     {
+      "if": [
+       {
+        "lte": [
+         {
+          "var": "risk_class"
+         },
+         {
+          "num": "1"
+         }
+        ]
+       },
+       {
+        "num": "0.005"
+       },
+       {
+        "num": "0.025"
+       }
+      ]
+     }
+    ]
+   },
+   "rounding": "peso",
+   "exceptions": "Solo para practicar. Una empresa real necesita su propia versión con fuente oficial validada.",
+   "examples": [
+    {
+     "facts": {
+      "base": "1000000",
+      "risk_class": "1"
+     },
+     "result": "5000",
+     "applies": true
+    },
+    {
+     "facts": {
+      "base": "1000000",
+      "risk_class": "3"
+     },
+     "result": "25000",
+     "applies": true
+    }
+   ]
+  }
+ ]
+}

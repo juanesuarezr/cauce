@@ -1,0 +1,9 @@
+#!/bin/sh
+# Development: API on 8765 and the interface with live reload on 5173. Data stays in .datos/.
+. "$(dirname "$0")/_entorno.sh"
+plantilla
+[ -d apps/web/dist ] || interfaz
+export CAUCE_DATA_DIR="$PWD/.datos" CAUCE_TRUSTED_ORIGINS="http://127.0.0.1:5173"
+$PY apps/desktop/cauce_desktop.py --sin-ventana --puerto 8765 | sed -u 's/:8765/:5173/' &
+trap 'kill 0' EXIT INT TERM
+npm --prefix apps/web run dev -- --host 127.0.0.1

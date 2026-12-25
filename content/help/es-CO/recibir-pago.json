@@ -1,0 +1,47 @@
+{
+  "id": "recibir-pago",
+  "version": 1,
+  "reviewed": "2026-12-25",
+  "routes": [
+    "/dinero/bancos",
+    "/dinero/bancos/:id",
+    "/dinero/por-cobrar",
+    "/dinero/por-cobrar/:id"
+  ],
+  "roles": [],
+  "title": "Aplicar el pago de un cliente",
+  "purpose": "Une el dinero que entró al banco con la factura y deja claro lo que falta.",
+  "needs": [
+    "El extracto del banco en CSV o Excel.",
+    "La factura ya registrada."
+  ],
+  "steps": [
+    {
+      "text": "Pulsa «Subir extracto» y elige la cuenta.",
+      "target": "subir-extracto"
+    },
+    {
+      "text": "Revisa las filas e impórtalas."
+    },
+    {
+      "text": "Abre el movimiento y pulsa «Revisar» en la factura correcta."
+    },
+    {
+      "text": "Lee la diferencia y aplica el abono."
+    }
+  ],
+  "example": "Esperabas $26.200.000 y entraron $25.000.000. Quedan $1.200.000 por aclarar.",
+  "after": "Baja el saldo de la factura. El extracto no cambia y puedes deshacer el cruce.",
+  "missing": "Clasifica el movimiento como «Todavía no sé qué es». Sigue visible hasta que lo aclares.",
+  "who": "Tesorería o contabilidad.",
+  "synonyms": [
+    "pago incompleto",
+    "abono",
+    "consignación",
+    "conciliar",
+    "conciliación",
+    "saldo",
+    "plata que entra",
+    "extracto"
+  ]
+}

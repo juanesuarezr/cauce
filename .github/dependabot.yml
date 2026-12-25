@@ -1,0 +1,20 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }
+    cooldown: { default-days: 7 }
+    groups: { todo: { patterns: ["*"], update-types: [minor, patch] } }
+    open-pull-requests-limit: 3
+  - package-ecosystem: uv
+    directory: /
+    schedule: { interval: monthly }
+    cooldown: { default-days: 7 }
+    groups: { todo: { patterns: ["*"], update-types: [minor, patch] } }
+    open-pull-requests-limit: 3
+  - package-ecosystem: npm
+    directory: /apps/web
+    schedule: { interval: monthly }
+    cooldown: { default-days: 7 }
+    groups: { todo: { patterns: ["*"], update-types: [minor, patch] } }
+    open-pull-requests-limit: 3

@@ -1,0 +1,14 @@
+#!/bin/sh
+# Fast checks before a commit: style, types, migrations, contract, catalog and coverage matrix.
+. "$(dirname "$0")/_entorno.sh"
+uv run --no-sync ruff check apps scripts tests
+uv run --no-sync ruff format --check apps scripts tests
+tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
+export CAUCE_DATA_DIR="$tmp/datos"
+$PY apps/server/manage.py makemigrations --check --dry-run
+$PY apps/server/manage.py spectacular --format openapi-json --file "$tmp/openapi.json" 2>/dev/null
+cmp "$tmp/openapi.json" packages/contracts/openapi.json || { echo "El contrato cambió. Ejecuta scripts/contrato"; exit 1; }
+$PY spec/verificar.py
+$PY scripts/cobertura.py
+npm --prefix apps/web exec --offline -- tsc --noEmit -p apps/web
+echo "Todo en orden."

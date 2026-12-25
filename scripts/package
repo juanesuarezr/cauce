@@ -1,0 +1,8 @@
+#!/bin/sh
+# Builds the desktop package for this system in dist/, with its checksum. Nothing is published.
+. "$(dirname "$0")/_entorno.sh"
+interfaz
+rm -f build/plantilla.sqlite3; plantilla
+$PY scripts/avisos.py
+$PY -m PyInstaller --noconfirm --distpath dist --workpath build/pyinstaller packaging/cauce.spec
+$PY scripts/empacar.py

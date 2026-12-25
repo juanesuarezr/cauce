@@ -1,0 +1,45 @@
+{
+  "id": "impuestos",
+  "version": 1,
+  "reviewed": "2026-12-25",
+  "routes": [
+    "/impuestos"
+  ],
+  "roles": [
+    "contabilidad",
+    "gerencia"
+  ],
+  "title": "Preparar un impuesto",
+  "purpose": "Arma el papel de trabajo desde los libros y guarda el soporte de lo presentado.",
+  "needs": [
+    "Tus responsabilidades fiscales confirmadas.",
+    "Una regla validada con su fuente oficial."
+  ],
+  "steps": [
+    {
+      "text": "Confirma qué obligaciones aplican a tu empresa."
+    },
+    {
+      "text": "Abre el plazo y prepara el papel de trabajo."
+    },
+    {
+      "text": "Otra persona lo revisa."
+    },
+    {
+      "text": "Presenta en el canal oficial y registra el número."
+    }
+  ],
+  "example": "Si vendiste $30.000.000 con IVA de $5.700.000, ese IVA aparece por pagar con la factura que lo explica.",
+  "after": "Cauce no presenta nada. Solo guarda tu soporte y la fecha.",
+  "missing": "Marca «Todavía no sé». La tarea queda en Por confirmar.",
+  "who": "Contabilidad, con revisión de una persona competente.",
+  "synonyms": [
+    "DIAN",
+    "IVA",
+    "retención",
+    "reteICA",
+    "ICA",
+    "declarar",
+    "vencimiento"
+  ]
+}

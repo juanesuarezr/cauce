@@ -1,0 +1,39 @@
+{
+  "id": "hoy",
+  "version": 1,
+  "reviewed": "2026-12-25",
+  "routes": [
+    "/",
+    "/hoy"
+  ],
+  "roles": [],
+  "title": "Empezar el día",
+  "purpose": "Muestra qué conviene hacer primero y cuánto dinero hay.",
+  "needs": [
+    "Nada. La lista se arma con tus registros."
+  ],
+  "steps": [
+    {
+      "text": "Lee la tarjeta «Lo siguiente». Es lo más urgente para tu perfil.",
+      "target": "siguiente"
+    },
+    {
+      "text": "Pulsa «Empezar» para ir directo al registro.",
+      "target": "siguiente"
+    },
+    {
+      "text": "Pulsa cualquier cifra para ver la lista que la explica."
+    }
+  ],
+  "example": "«Te deben $35.700.000» abre la factura RV-101, que explica ese valor.",
+  "after": "Nada cambia al mirar. Solo cambia cuando confirmas dentro de un registro.",
+  "missing": "Si la lista está vacía, abre Pendientes y revisa las tareas del periodo.",
+  "who": "Quien coordina la administración.",
+  "synonyms": [
+    "inicio",
+    "plata",
+    "saldo",
+    "resumen",
+    "caja"
+  ]
+}

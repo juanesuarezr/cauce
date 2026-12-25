@@ -1,0 +1,42 @@
+{
+  "id": "nomina",
+  "version": 1,
+  "reviewed": "2026-12-25",
+  "routes": [
+    "/nomina"
+  ],
+  "roles": [
+    "talento_humano",
+    "gerencia"
+  ],
+  "title": "Preparar la nómina",
+  "purpose": "Reúne las novedades, simula y deja la nómina lista para aprobar.",
+  "needs": [
+    "Contratos y salarios al día.",
+    "Novedades aprobadas del mes."
+  ],
+  "steps": [
+    {
+      "text": "Registra las novedades del mes."
+    },
+    {
+      "text": "Abre la nómina y pulsa «Calcular sin comprometer nada».",
+      "target": "accion-principal"
+    },
+    {
+      "text": "Compara con el mes anterior y pide la aprobación."
+    }
+  ],
+  "example": "Si una persona dedicó 60, 25 y 15 horas a tres trabajos, un costo de $4.000.000 se reparte en $2.400.000, $1.000.000 y $600.000.",
+  "after": "Al contabilizar se crea el asiento. El pago se prepara aparte.",
+  "missing": "No apruebes con reglas de ejemplo. Quien liquida la nómina debe validar los valores.",
+  "who": "Talento humano prepara. Gerencia aprueba.",
+  "synonyms": [
+    "sueldo",
+    "salario",
+    "PILA",
+    "empleados",
+    "horas extra",
+    "incapacidad"
+  ]
+}

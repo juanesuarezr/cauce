@@ -1,0 +1,6 @@
+#!/bin/sh
+# Regenerates the OpenAPI contract and the TypeScript types that come from it.
+. "$(dirname "$0")/_entorno.sh"
+tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
+CAUCE_DATA_DIR="$tmp" $PY apps/server/manage.py spectacular --format openapi-json --file packages/contracts/openapi.json
+npm --prefix apps/web run types
