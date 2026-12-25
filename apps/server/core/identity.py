@@ -12,6 +12,7 @@ from django.contrib.auth.password_validation import validate_password
 from django.contrib.sessions.models import Session
 from django.core.exceptions import ValidationError
 from django.db import transaction
+from django.db.models import QuerySet
 from django.middleware.csrf import get_token
 from django.urls import path
 from django.utils import timezone
@@ -174,7 +175,7 @@ class SetupView(APIView):
 def _new_user(data) -> User:
     name = data["username"].lower()
     # The hosted service deletes demo-* after three days, and practica-* are the characters of each example.
-    if name.startswith(("demo-", "practica-")) or User.objects.filter(username=name).exists():
+    if name.startswith(("demo-", "practica-", "borrada-")) or User.objects.filter(username=name).exists():
         raise Conflict("username_taken", "Ese usuario ya existe.", fields={"username": "Elige otro usuario."})
     user = User(username=name, display_name=data.get("display_name", ""))
     _check_password(data["password"], user)
@@ -292,20 +293,91 @@ class LogoutView(APIView):
         return Response(session_state(request))
 
 
+def _prove(request):
+    data = body(request, password=serializers.CharField(max_length=200))
+    _guard(request.user.username)
+    if not request.user.check_password(data["password"]):
+        LoginFailure.objects.create(username=request.user.username)
+        raise DomainError(
+            "bad_login", "La contraseña no coincide.", status=401, fields={"password": "Revisa la contraseña."}
+        )
+
+
 class ReauthView(APIView):
     def post(self, request):
-        data = body(request, password=serializers.CharField(max_length=200))
-        _guard(request.user.username)
-        if not request.user.check_password(data["password"]):
-            LoginFailure.objects.create(username=request.user.username)
-            raise DomainError(
-                "bad_login", "La contraseña no coincide.", status=401, fields={"password": "Revisa la contraseña."}
-            )
+        _prove(request)
         request.session["reauth_at"] = time.time()
         return Response({"seconds": REAUTH_SECONDS})
 
 
+def _leaving(user):
+    """What happens to each company if this account goes: it closes, it stays with others, or it needs a manager first."""
+    out = {"close": [], "stay": [], "blocked": []}
+    for m in Membership.objects.filter(user=user).select_related("org").order_by("org__name"):
+        others = list(m.org.memberships.filter(active=True, user__is_active=True).exclude(user=user))
+        if m.org.practice or (m.active and not others):
+            out["close"].append(m.org)
+        elif not m.active or any(can(x, "member.write") for x in others):
+            out["stay"].append(m.org)
+        else:
+            out["blocked"].append(m.org)
+    return out
+
+
+def _delete_account(user):
+    from modules.work.practice import wipe
+
+    # Nobody can join or leave these companies until this ends.
+    list(Organization.objects.select_for_update(of=("self",)).filter(memberships__user=user).order_by("pk"))
+    plan = _leaving(user)
+    if plan["blocked"]:
+        raise Conflict(
+            "last_manager",
+            f"Nadie más administra los accesos de {plan['blocked'][0].name}.",
+            next_action="Dale ese permiso a otra persona o retira a las demás.",
+        )
+    characters = User.objects.filter(username__startswith="practica-", memberships__org__in=plan["close"])
+    characters = list(characters.values_list("pk", flat=True))
+    for org in plan["close"]:
+        wipe(org, closing_account=True)
+    User.objects.filter(pk__in=characters, memberships=None).delete()
+    for org in plan["stay"]:
+        audit("member.leave", org=org, member=str(user))
+    Membership.objects.filter(user=user).delete()
+    _end_sessions(user)
+    LoginFailure.objects.filter(username=user.username).delete()
+    # Their own sign-ins belong to no company. What they did inside one stays in its history.
+    QuerySet(AuditEvent).filter(org=None, actor_id=user.pk)._raw_delete("default")
+    if not plan["stay"]:
+        user.delete()
+        return
+    # Documents of the companies that stay still point here, so only an empty shell is left.
+    Draft.objects.filter(user=user).delete()
+    user.username, user.display_name = f"borrada-{secrets.token_hex(8)}", "Cuenta borrada"
+    user.first_name = user.last_name = user.email = user.recovery_hash = ""
+    user.is_active, user.last_login = False, None
+    user.set_unusable_password()
+    user.save()
+
+
 class AccountView(APIView):
+    def _own(self, request):
+        """Only on the hosted service: elsewhere the owner's account is the key to the installation."""
+        if not settings.DEMO or request.user.visitor:
+            raise NotFound()
+
+    def get(self, request):
+        self._own(request)
+        return Response({k: [o.name for o in v] for k, v in _leaving(request.user).items()})
+
+    def delete(self, request):
+        self._own(request)
+        _prove(request)
+        with transaction.atomic():
+            _delete_account(request.user)
+        logout(request)
+        return Response(session_state(request))
+
     def patch(self, request):
         data = body(
             request,

@@ -4,7 +4,7 @@ Cauce no envía datos a sus autores. No tiene analítica ni telemetría. En el e
 
 **Pendiente:** una persona abogada debe revisar este inventario frente a la Ley 1581 de 2012 y sus normas reglamentarias antes de usarlo como política de tratamiento.
 
-El [servicio en internet](demo.md) es distinto: guarda en un servidor en la nube lo que escriba cada persona. Las pruebas sin cuenta se borran a los tres días; las cuentas permanecen.
+El [servicio en internet](demo.md) es distinto: guarda en un servidor en la nube lo que escriba cada persona. Las pruebas sin cuenta se borran a los tres días; las cuentas permanecen hasta que su dueño las borre en **Más › Personas y permisos**. Lo borrado sigue unos 14 días en las copias cifradas del servicio. En una empresa compartida, el historial conserva el nombre de quien hizo cada acción.
 
 En un servidor, cada persona puede conectar [ChatGPT o Claude](asistentes.md). Lo que el asistente consulte sale de Cauce hacia su proveedor. Requiere la autorización de esa persona, que puede retirarla cuando quiera. En el equipo personal esa puerta no existe.
 

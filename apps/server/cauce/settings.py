@@ -110,6 +110,8 @@ DATA_UPLOAD_MAX_MEMORY_SIZE = 25 * 1024 * 1024
 MAX_FILE_BYTES = (4 if DEMO else 20) * 1024 * 1024
 # shortcut: files share the 512 MB of the free database; move them to object storage before raising these.
 HOSTED_COMPANY_BYTES, HOSTED_TOTAL_BYTES = 50 * 1024 * 1024, 350 * 1024 * 1024
+# Public half of the key that closes the daily copies of the hosted service. Not a secret.
+HOSTED_COPY_KEY = os.environ.get("CAUCE_COPY_KEY", "")
 
 WEB_DIST = RESOURCES / "apps" / "web" / "dist"
 STATIC_URL = "/static/"

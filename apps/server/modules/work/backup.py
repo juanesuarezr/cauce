@@ -124,12 +124,12 @@ def _key(password: str | bytes, salt: bytes) -> bytes:
     return Scrypt(salt=salt, length=32, n=2**15, r=8, p=1).derive(password.encode())
 
 
-def _encrypt(source: Path, target: Path, password: str | bytes):
+def _encrypt(source: Path, target: Path, password: str | bytes, head: bytes = b""):
     salt, prefix = password[:16] if isinstance(password, bytes) else os.urandom(16), os.urandom(8)
     aes = AESGCM(_key(password, salt))
     size = source.stat().st_size
     with source.open("rb") as src, target.open("wb") as out:
-        out.write(MAGIC + salt + prefix)
+        out.write(head + MAGIC + salt + prefix)
         n, left = 0, size
         while True:
             block = src.read(CHUNK)
@@ -143,8 +143,9 @@ def _encrypt(source: Path, target: Path, password: str | bytes):
                 break
 
 
-def _decrypt(source: Path, target: Path, password: str):
+def _decrypt(source: Path, target: Path, password: str | bytes, skip: int = 0):
     with source.open("rb") as src, target.open("wb") as out:
+        src.seek(skip)
         if src.read(len(MAGIC)) != MAGIC:
             raise DomainError(
                 "not_a_backup",

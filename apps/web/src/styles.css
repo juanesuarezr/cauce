@@ -241,7 +241,7 @@ dd { overflow-wrap: anywhere; }
 .notice { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 20px; padding: 14px 16px; border-radius: 16px; background: var(--fill); margin-bottom: 16px; }
 .notice > div:first-child { flex: 1 1 260px; min-width: 0; }
 .notice strong { display: block; font-weight: 600; }
-.notice ul { padding-left: 20px; }
+.notice ul, dialog > ul { padding-left: 20px; }
 .notice.warn { background: var(--warn-soft); }
 .notice.warn strong { color: var(--warn); }
 .notice.error { background: var(--error-soft); }
@@ -362,7 +362,7 @@ main > .pager, .record-list > .pager { padding-left: 16px; }
 .answer { font-size: 1.25rem; line-height: 1.4; letter-spacing: -0.015em; max-width: 60ch; }
 
 /* Layers. A sheet rises from the bottom, follows the finger and leaves the way it came. */
-dialog { border: 0; border-radius: 24px 24px 0 0; margin: auto 0 0; padding: 0 var(--edge) calc(20px + env(safe-area-inset-bottom)); width: 100%; max-width: none; max-height: 92dvh; overflow: auto; overscroll-behavior: contain; color: var(--text); background: var(--surface); box-shadow: var(--float); }
+dialog { border: 0; border-radius: 24px 24px 0 0; margin: auto 0 0 !important; padding: 0 var(--edge) calc(20px + env(safe-area-inset-bottom)); width: 100%; max-width: none; max-height: 92dvh; overflow: auto; overscroll-behavior: contain; color: var(--text); background: var(--surface); box-shadow: var(--float); }
 dialog[open] { animation: rise 0.45s var(--spring); }
 dialog::backdrop { background: var(--scrim); opacity: var(--shown, 1); animation: fade 0.3s; }
 dialog > * + * { margin-top: 16px; }
@@ -492,7 +492,7 @@ dialog > * + * { margin-top: 16px; }
   .drop > .actions { flex: none; }
   .closing > li { padding: 20px 24px; }
 
-  dialog { border-radius: 24px; margin: auto; padding: 0 24px 24px; width: min(560px, calc(100vw - 24px)); max-height: calc(100dvh - 32px); }
+  dialog { border-radius: 24px; margin: auto !important; /* over the spacing of the block it is written in */ padding: 0 24px 24px; width: min(560px, calc(100vw - 24px)); max-height: calc(100dvh - 32px); }
   dialog[open] { animation: pop 0.3s var(--spring); }
   dialog.wide { width: min(900px, calc(100vw - 24px)); }
   .dialog-head { padding: 18px 12px 10px var(--edge); touch-action: auto; user-select: auto; cursor: auto; }

@@ -5,7 +5,7 @@ from datetime import timedelta
 from pathlib import Path
 
 import pytest
-from core.models import Job, Organization, User
+from core.models import AuditEvent, Job, Organization, User
 from django.test import Client
 from django.utils import timezone
 from modules.files.models import FileContent, StoredFile
@@ -115,6 +115,62 @@ def test_an_account_outlives_the_cleaning_and_a_visitor_can_become_one(demo):
     User.objects.update(date_joined=timezone.now() - timedelta(days=400))
     visit()
     assert {x["mode"] for x in v.get("/api/v1/session").json()["companies"]} == {"real", "practice"}
+
+
+def company(c, name="E"):
+    r = c.post("/api/v1/organizations", {"mode": "real", "name": name, "lines": ["hydraulic"]}, "application/json")
+    assert r.status_code == 201, r.content
+    return f"/api/v1/organizations/{r.json()['id']}/"
+
+
+def leave(c, password=PERSON["password"]):
+    return c.delete("/api/v1/session/account", {"password": password}, "application/json")
+
+
+def test_an_account_goes_with_everything_only_it_had(demo):
+    (a, mine), (b, _) = join(), join(username="otra.persona")
+    base, other = company(a, "Aguas Eva"), company(b, "Ajena")
+    a.post("/api/v1/organizations", {"mode": "practice"}, "application/json")
+    assert a.post(base + "parties", {"name": "Cliente", "nit": "900111333"}, "application/json").status_code == 201
+    assert len(a.get("/api/v1/session/account").json()["close"]) == 2
+    assert leave(a, "no es esta clave").status_code == 401 and Organization.objects.filter(name="Aguas Eva").exists()
+    assert leave(a).json()["authenticated"] is False
+    me = mine.json()["user"]["id"]
+    assert (
+        not User.objects.filter(pk=me).exists() and not User.objects.filter(username__startswith="practica-").exists()
+    )
+    assert list(Organization.objects.values_list("name", flat=True)) == ["Ajena"]
+    assert not AuditEvent.objects.filter(actor_id=me).exists()
+    assert b.get(other + "meta").status_code == 200
+    assert Client().post("/api/v1/session/login", PERSON, "application/json").status_code == 401
+    assert join()[1].status_code == 201  # the name is free again
+
+
+def test_a_shared_company_survives_and_never_loses_its_manager(demo):
+    a, mine = join()
+    base = company(a, "Compartida")
+    person = {"username": "luis.mesa", "display_name": "Luis", "password": "piedra bajo el puente", "active": True}
+    r = a.post(base + "members/save", person | {"roles": ["tesoreria"]}, "application/json")
+    assert r.status_code == 200, r.content
+    assert a.get("/api/v1/session/account").json()["blocked"] == ["Compartida"]
+    assert leave(a).status_code == 409 and User.objects.filter(username="eva.ruiz").exists()
+    boss = {"membership": r.json()["id"], "roles": ["gerencia"], "active": True}
+    assert a.post(base + "members/save", boss, "application/json").status_code == 200
+    assert leave(a).status_code == 200
+    shell = User.objects.get(pk=mine.json()["user"]["id"])
+    assert shell.username.startswith("borrada-") and shell.display_name == "Cuenta borrada" and not shell.is_active
+    assert not shell.recovery_hash and not shell.memberships.exists()
+    luis = Client()
+    luis.post("/api/v1/session/login", person, "application/json")
+    assert luis.get(base + "meta").status_code == 200
+
+
+def test_only_a_hosted_account_can_be_deleted_from_the_app(demo, settings):
+    v = visit()
+    assert v.get("/api/v1/session/account").status_code == 404 and leave(v).status_code == 404
+    a, _ = join()
+    settings.DEMO = False
+    assert leave(a).status_code == 404 and User.objects.filter(username="eva.ruiz").exists()
 
 
 def test_reserved_repeated_and_weak_accounts_are_refused(demo, monkeypatch):
