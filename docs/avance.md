@@ -23,7 +23,7 @@ Corte: 25 de diciembre de 2026, versión 0.1.0 sin publicar.
 | Dominio y tareas en PostgreSQL 18 | Pasan en la CI |
 | Componentes de la interfaz | 29 pasan |
 | Historias en navegador, con axe y red externa bloqueada | 14 pasan: 11 en Chromium y 3 en WebKit |
-| Las historias sobre `Cauce.app` | 9 pasan en Chromium. El paquete es anterior al rediseño del teléfono |
+| Las historias sobre `Cauce.app` | 11 pasan en Chromium, en un Mac. En GitHub se lanzan a mano antes de publicar una versión: Actions › Comprobaciones › Run workflow |
 | Conexión MCP publicada | El cliente MCP oficial autoriza y consulta. Claude registró y aprobó una factura de ejemplo. ChatGPT sin probar |
 | Demo publicada, emulando iPhone 13 y Pixel 7 | Entrar, registrar una factura, recargar, ver tareas y cambiar de perfil. Sin errores |
 | Recorrido de todas las pantallas a 1440, 1024, 768, 390 y 360 | Sin fallas de axe ni desbordes. A 1440 o 390, con los nueve perfiles |
