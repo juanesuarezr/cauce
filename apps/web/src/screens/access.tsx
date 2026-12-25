@@ -24,7 +24,7 @@ const password = z.string().min(12, "Usa al menos 12 caracteres. Una frase fáci
 type Spec = { name: string; label: string; help?: string; type?: string; auto?: string };
 
 /** Short forms with secrets: they are never kept as drafts. */
-function SecretForm({ specs, schema, submit, onSubmit, children }: { specs: Spec[]; schema: z.ZodType; submit: string; onSubmit: (v: Record<string, string>) => Promise<void>; children?: ReactNode }) {
+function SecretForm({ specs, schema, submit, danger, onSubmit, children }: { specs: Spec[]; schema: z.ZodType; submit: string; danger?: boolean; onSubmit: (v: Record<string, string>) => Promise<void>; children?: ReactNode }) {
   const form = useForm<Record<string, string>>({ resolver: zodResolver(schema as never) as never, defaultValues: Object.fromEntries(specs.map((s) => [s.name, ""])) });
   const [error, setError] = useState<ApiError | null>(null);
   return (
@@ -38,7 +38,7 @@ function SecretForm({ specs, schema, submit, onSubmit, children }: { specs: Spec
           <input id={s.name} type={s.type ?? "text"} autoComplete={s.auto} aria-invalid={form.formState.errors[s.name] ? true : undefined} aria-describedby={[s.help && `${s.name}-help`, form.formState.errors[s.name] && `${s.name}-error`].filter(Boolean).join(" ") || undefined} {...form.register(s.name)} />
         </FieldShell>
       ))}
-      <div className="form-foot"><button className="btn primary" disabled={form.formState.isSubmitting}>{form.formState.isSubmitting ? "Un momento…" : submit}</button>{children}</div>
+      <div className="form-foot"><button className={`btn ${danger ? "danger" : "primary"}`} disabled={form.formState.isSubmitting}>{form.formState.isSubmitting ? "Un momento…" : submit}</button>{children}</div>
     </form>
   );
 }

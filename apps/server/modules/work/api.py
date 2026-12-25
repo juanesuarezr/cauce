@@ -42,6 +42,7 @@ from modules.finance.models import Bill, Expense, Invoice, PaymentIntent
 from . import assistant, automation, backup, engine, exports, mcp, practice, reports
 from .catalog import definitions
 from .demo import DemoView, SparesView, catch_up
+from .hosted_copy import HostedCopyView
 from .models import Alert, AutomationLog, AutomationRule, TaskRun
 
 register(
@@ -1001,6 +1002,7 @@ PUBLIC = [
     path("diagnostics", DiagnosticsView.as_view()),
     path("session/demo", DemoView.as_view()),
     path("session/demo/spares", SparesView.as_view()),
+    path("session/demo/copy", HostedCopyView.as_view()),
     path("connections", mcp.ConnectionsView.as_view()),
     path("connections/request", mcp.RequestView.as_view()),
     path("connections/<uuid:pk>", mcp.ConnectionView.as_view()),

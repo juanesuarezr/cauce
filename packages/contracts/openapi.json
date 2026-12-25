@@ -26817,6 +26817,30 @@
             }
         },
         "/api/v1/session/account": {
+            "get": {
+                "operationId": "session_account_retrieve",
+                "tags": [
+                    "session"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
             "patch": {
                 "operationId": "session_account_partial_update",
                 "tags": [
@@ -26860,6 +26884,22 @@
                             }
                         },
                         "description": ""
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "session_account_destroy",
+                "tags": [
+                    "session"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No response body"
                     }
                 }
             }
@@ -26942,6 +26982,34 @@
                         }
                     }
                 },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    },
+                    {}
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/v1/session/demo/copy": {
+            "get": {
+                "operationId": "session_demo_copy_retrieve",
+                "description": "Called every day by the host, and later by a watcher that warns if there is no recent copy.\nOpen to anyone: it only tells when the last copy was made, and does nothing if that one is recent.",
+                "tags": [
+                    "session"
+                ],
                 "security": [
                     {
                         "cookieAuth": []

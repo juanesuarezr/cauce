@@ -196,9 +196,10 @@ def reset(owner: User) -> Organization:
     return _build(owner)
 
 
-def wipe(org: Organization):
-    """Remove one practice company, including its append-only history. Never works on a real company."""
-    if not org.practice:
+def wipe(org: Organization, closing_account=False):
+    """Remove one practice company, including its append-only history.
+    A real one goes only with the account of the last person in it."""
+    if not org.practice and not closing_account:
         raise PermissionError("Only practice data can be wiped")
     paths = {Organization: "pk"}
     pending = [m for m in apps.get_models(include_auto_created=True) if m is not Organization]

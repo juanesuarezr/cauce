@@ -1,0 +1,14 @@
+name: Copia diaria del servicio
+# GitHub writes to the owner when this fails. The same address makes the copy if the host missed it.
+on:
+  schedule: [{ cron: "30 14 * * *" }]
+  workflow_dispatch:
+permissions: {}
+
+jobs:
+  reciente:
+    if: github.repository == 'juanesuarezr/cauce'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - run: curl --fail-with-body --silent --show-error --max-time 300 --retry 2 --retry-delay 60 --retry-all-errors https://micauce.vercel.app/api/v1/session/demo/copy

@@ -214,10 +214,13 @@ function PersonDialog({ person, onClose }: { person: Person | null; onClose: () 
   );
 }
 
+interface Leaving { close: string[]; stay: string[]; blocked: string[] }
+
 function MyAccount() {
   const { session } = useApp();
   const client = useQueryClient();
   const [open, setOpen] = useState<"" | "password" | "code">("");
+  const [leaving, setLeaving] = useState<Leaving | null>(null);
   const [code, setCode] = useState("");
   const [others, setOthers] = useState<number | null>(null);
   return (
@@ -227,10 +230,29 @@ function MyAccount() {
         <Button onClick={() => setOpen("password")}>Cambiar mi contraseña</Button>
         <Button onClick={() => void sessionApi.account({ new_recovery_code: true }).then((s) => { setCode(s.recovery_code ?? ""); setOpen("code"); }, () => {})}>Crear otro código de recuperación</Button>
         <Button onClick={() => void send<{ closed: number }>("DELETE", "session/others").then((r) => setOthers(r.closed))}>Cerrar mis otras sesiones</Button>
+        {session.demo && !session.visitor && <Button onClick={() => void send<Leaving>("GET", "session/account").then(setLeaving)}>Borrar mi cuenta…</Button>}
       </div>
       {others !== null && <p role="status">{others ? `Se cerraron ${plural(others, "sesión", "sesiones")}.` : "No había otras sesiones abiertas."}</p>}
       {open === "password" && <Dialog title="Cambiar mi contraseña" onClose={() => setOpen("")}><SecretForm submit="Cambiar contraseña" schema={z.object({ password: z.string().min(12, "Usa al menos 12 caracteres.") })} specs={[{ name: "password", label: "Contraseña nueva", help: "Mínimo 12 caracteres.", type: "password", auto: "new-password" }]} onSubmit={async (v) => { client.setQueryData(["session"], await sessionApi.account(v)); announce("Contraseña cambiada. Cerramos tus otras sesiones."); setOpen(""); }} /></Dialog>}
       {open === "code" && code && <Dialog title="Tu nuevo código" onClose={() => setOpen("")}><RecoveryCode code={code} onDone={() => { setCode(""); setOpen(""); }} /></Dialog>}
+      {leaving && (
+        <Dialog title="Borrar mi cuenta" onClose={() => setLeaving(null)}>
+          {leaving.blocked.length ? (
+            <Notice tone="warn" title={`Nadie más administra los accesos de ${leaving.blocked.join(", ")}`}>Dale ese permiso a otra persona en Personas y permisos, o retira a las demás. Después podrás borrar tu cuenta.</Notice>
+          ) : (
+            <>
+              <p><strong>No se puede deshacer.</strong> Si necesitas tus datos, <Link to="/ajustes/sistema">descárgalos antes</Link>.</p>
+              <ul>
+                {leaving.close.length > 0 && <li>Se borran con todos sus documentos: {leaving.close.join(", ")}.</li>}
+                {leaving.stay.length > 0 && <li>Siguen con las demás personas: {leaving.stay.join(", ")}. Su historial conserva tu nombre en lo que hiciste.</li>}
+                <li>Las copias de seguridad del servicio tardan unos 14 días en olvidar tus datos.</li>
+              </ul>
+              <SecretForm danger submit="Borrar mi cuenta para siempre" schema={z.object({ password: z.string().min(1, "Escribe tu contraseña.") })} specs={[{ name: "password", label: "Tu contraseña", type: "password", auto: "current-password" }]}
+                onSubmit={async (v) => { await send("DELETE", "session/account", v); client.clear(); window.location.assign("/"); }} />
+            </>
+          )}
+        </Dialog>
+      )}
     </Section>
   );
 }
