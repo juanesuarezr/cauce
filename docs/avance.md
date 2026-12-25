@@ -13,14 +13,14 @@ Corte: 25 de diciembre de 2026, versión 0.1.0 sin publicar.
 | 4. Operación financiera | Lista | E17 a E22, E25, E32, `test_workflows.py` |
 | 5. Nómina y cumplimiento | Lista con reglas de práctica | E16, E24, `test_payroll_month`. Las reglas reales las valida un profesional |
 | 6. Operación ampliada | Lista sin canales reales | E22, consorcios, automatizaciones, asistente local, simulador |
-| 7. Distribución | Parcial | macOS probado; Windows, Linux y servidor preparados sin probar |
+| 7. Distribución | Parcial | macOS probado; Windows, Linux y servidor probados en la CI, no en equipos reales |
 
 ## Pruebas ejecutadas
 
 | Prueba | Resultado |
 | --- | --- |
-| Dominio y tareas en SQLite | 322 pasan |
-| Dominio y tareas en PostgreSQL 18 | 322 pasan |
+| Dominio y tareas en SQLite | 328 pasan |
+| Dominio y tareas en PostgreSQL 18 | Pasan en la CI |
 | Componentes de la interfaz | 29 pasan |
 | Historias en navegador, con axe y red externa bloqueada | 14 pasan: 11 en Chromium y 3 en WebKit |
 | Las historias sobre `Cauce.app` | 9 pasan en Chromium. El paquete es anterior al rediseño del teléfono |
@@ -35,10 +35,10 @@ Corte: 25 de diciembre de 2026, versión 0.1.0 sin publicar.
 | Plataforma | Instala | Historias | Actualiza y restaura | Firma |
 | --- | --- | --- | --- | --- |
 | macOS 26, Apple Silicon | Probado desde la carpeta de compilación | Automáticas | Automáticas desde el código | No |
-| Windows 11 x64 | Sin probar | Sin probar | Sin probar | No |
-| Ubuntu 24.04 x64 | Sin probar | Sin probar | Sin probar | No |
+| Windows x64 | Sin probar | Automáticas en la CI, Windows Server 2025 | Sin probar | No |
+| Ubuntu 24.04 x64 | Sin probar | Automáticas en la CI | Sin probar | No |
 | Demo en Vercel | Publicada | Automáticas, en vivo | No aplica | No aplica |
-| Servidor con contenedores | Sin probar | Sin probar | Paso de SQLite a PostgreSQL ensayado | No aplica |
+| Servidor con contenedores | La CI lo levanta y responde por HTTPS | Sin probar | Paso de SQLite a PostgreSQL ensayado | No aplica |
 
 ## Las 215 tareas
 
@@ -51,7 +51,7 @@ Corte: 25 de diciembre de 2026, versión 0.1.0 sin publicar.
 | Reglas fiscales y laborales vigentes | Las de práctica calculan solo en la práctica | Un contador o abogado, regla por regla |
 | Facturación y nómina electrónica, bancos, PILA | Se hacen afuera y se registran con soporte | Habilitación y credenciales de prueba |
 | Prueba con cinco personas y lector de pantalla | Hay [guion](usabilidad.md) y pruebas automáticas | Participantes |
-| Paquetes de Windows y Linux, servidor | La CI los construye y prueba | Subir el repositorio a GitHub |
+| Instaladores de Windows y Linux, servidor en uso | La CI los construye y prueba el programa | Equipos reales |
 | Ventana del lanzador revisada a ojo | Arranque, segunda apertura y cierre probados por proceso | Abrir la app en un Mac |
 | Firma y publicación | `.sha256` por paquete | Certificados de quien mantiene |
 | Revisión legal de datos personales | [Inventario](privacidad.md) | Un abogado |

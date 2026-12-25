@@ -1,6 +1,6 @@
 # Servidor para un equipo
 
-**Estado: preparado, sin probar.** La configuración se escribió pero el servicio de contenedores no estaba activo en el equipo de construcción. La CI la levanta y la comprueba.
+**Estado: comprobado en la CI, sin uso real.** Cada cambio levanta los contenedores y confirma que responden por HTTPS.
 
 ## Instalar
 
