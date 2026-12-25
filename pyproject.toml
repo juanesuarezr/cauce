@@ -5,7 +5,7 @@ description = "Operación y contabilidad local para firmas colombianas de servic
 requires-python = ">=3.13,<3.14"
 license = "AGPL-3.0-only"
 dependencies = [
-  "django>=5.2,<5.3",
+  "django>=5.2,<6.2",
   "djangorestframework",
   "drf-spectacular",
   "waitress",

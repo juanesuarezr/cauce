@@ -14,7 +14,7 @@ cryptography==51.0.1
     # via cauce
 defusedxml==0.7.1
     # via cauce
-django==5.2.20
+django==6.1.4
     # via
     #   cauce
     #   djangorestframework
