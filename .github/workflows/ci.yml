@@ -2,6 +2,7 @@ name: Comprobaciones
 on:
   push: { branches: [main] }
   pull_request:
+  workflow_dispatch:
 permissions: { contents: read }
 concurrency: { group: "${{ github.workflow }}-${{ github.ref }}", cancel-in-progress: true }
 env: { UV_VERSION: "0.12.5", NODE: "22" }
@@ -71,8 +72,12 @@ jobs:
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}", GITLEAKS_ENABLE_COMMENTS: "false" }
 
   # Builds each package on its own system and runs the whole stories against it. Nothing is published.
+  # GitHub often has no free Mac and cancels the job, so macOS runs only by hand: Actions › Comprobaciones › Run workflow.
   paquete:
-    strategy: { fail-fast: false, matrix: { os: [macos-15, windows-2025, ubuntu-24.04] } }
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON(github.event_name == 'workflow_dispatch' && '["macos-15", "windows-2025", "ubuntu-24.04"]' || '["windows-2025", "ubuntu-24.04"]') }}
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

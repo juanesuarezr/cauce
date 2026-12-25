@@ -27,9 +27,9 @@ Todavía no hay una descarga publicada. Quien mantiene el proyecto genera el paq
 | Sistema | Paquete | Estado |
 | --- | --- | --- |
 | macOS 26, Apple Silicon | `.zip` con `Cauce.app`, sin firma | Historias completas probadas sobre el paquete |
-| Windows 11, x64 | Instalador por usuario | Preparado, sin probar |
-| Ubuntu 24.04, x64 | `.deb` | Preparado, sin probar |
-| Servidor con contenedores | `docker-compose.yml` | Preparado, sin probar. [Guía](docs/servidor.md) |
+| Windows 11, x64 | Instalador por usuario, sin firma | Se construye e historias probadas en la CI. El instalador, sin probar |
+| Ubuntu 24.04, x64 | `.deb` | Se construye e historias probadas en la CI. Instalar el `.deb`, sin probar |
+| Servidor con contenedores | `docker-compose.yml` | La CI lo levanta y responde por HTTPS. Sin uso real. [Guía](docs/servidor.md) |
 | ChatGPT y Claude | `/mcp` en el servidor o la demo | Probado con Claude; ChatGPT sin probar. [Guía](docs/asistentes.md) |
 | Servicio en Vercel, con cuentas o prueba | <https://micauce.vercel.app> | Publicado. Lee qué falta antes de usar datos reales. [Guía](docs/demo.md) |
 
@@ -61,7 +61,7 @@ Las pruebas del navegador piden una vez `cd apps/web && npx playwright install c
 
 - Prueba con personas reales y con lector de pantalla. [Guion listo](docs/usabilidad.md).
 - Conexión con facturación electrónica, bancos y operadores de planilla.
-- Probar los paquetes de Windows y Linux, y el servidor.
+- Instalar los paquetes de Windows y Linux en equipos reales, y usar el servidor con un equipo.
 - Firma de los instaladores.
 
 El estado completo está en [docs/avance.md](docs/avance.md).
