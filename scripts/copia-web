@@ -1,0 +1,13 @@
+#!/bin/sh
+# Downloads the newest daily copy of the hosted service and checks that your key opens it.
+# Use: scripts/copia-web LLAVE [destino.cauceweb]
+. "$(dirname "$0")/_entorno.sh"
+key=${1:?Falta el archivo de la llave}; out=${2:-copia.cauceweb}
+# Without these two, the CLI uses the store's own token.
+blob() { vercel env run -e production -- env -u VERCEL_OIDC_TOKEN -u BLOB_STORE_ID vercel blob "$@" 2>&1; }
+name=$(blob list --prefix copias/ --limit 1000 | grep -oE 'copias/[0-9-]+\.cauceweb' | sort -u | tail -1)
+[ -n "$name" ] || { echo "No hay copias, o falta entrar con: vercel login"; exit 1; }
+blob get "$name" --access private --output "$out" >/dev/null
+tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
+CAUCE_DATA_DIR="$tmp" $PY apps/server/manage.py copia_web comprobar "$key" "$out"
+echo "$name guardada en $out"
