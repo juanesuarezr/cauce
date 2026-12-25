@@ -1,0 +1,46 @@
+{
+  "id": "pagar",
+  "version": 1,
+  "reviewed": "2026-12-25",
+  "routes": [
+    "/dinero/por-pagar",
+    "/dinero/gastos/:id",
+    "/dinero/pagos",
+    "/dinero/pagos/:id",
+    "/r/party-accounts"
+  ],
+  "roles": [],
+  "title": "Pagar a un proveedor",
+  "purpose": "Prepara el pago, pide aprobación y registra el comprobante. Cauce no mueve dinero.",
+  "needs": [
+    "Un gasto aprobado.",
+    "La cuenta del proveedor, verificada por teléfono u otro canal conocido."
+  ],
+  "steps": [
+    {
+      "text": "Abre el gasto y pulsa «Preparar el pago»."
+    },
+    {
+      "text": "Elige tu cuenta y la cuenta de quien recibe."
+    },
+    {
+      "text": "Otra persona revisa y aprueba.",
+      "target": "accion-principal"
+    },
+    {
+      "text": "Haz el pago en el portal del banco y registra el comprobante.",
+      "target": "accion-principal"
+    }
+  ],
+  "example": "Un gasto de $1.785.000. Preparas el pago, gerencia lo aprueba y anotas el comprobante 48151.",
+  "after": "La deuda baja solo cuando registras el comprobante.",
+  "missing": "Si cambió la cuenta del proveedor, no pagues. Llama al número que ya conocías.",
+  "who": "Tesorería prepara. Gerencia verifica la cuenta y aprueba.",
+  "synonyms": [
+    "transferir",
+    "girar",
+    "pagar factura",
+    "plata que sale",
+    "cuenta bancaria"
+  ]
+}

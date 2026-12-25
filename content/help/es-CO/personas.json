@@ -1,0 +1,37 @@
+{
+  "id": "personas",
+  "version": 1,
+  "reviewed": "2026-12-25",
+  "routes": [
+    "/ajustes/personas",
+    "/ajustes/empresa"
+  ],
+  "roles": [],
+  "title": "Dar acceso a otra persona",
+  "purpose": "Cada persona entra con su usuario y ve solo lo que necesita.",
+  "needs": [
+    "Su nombre y qué va a hacer."
+  ],
+  "steps": [
+    {
+      "text": "Pulsa «Agregar una persona»."
+    },
+    {
+      "text": "Elige su perfil."
+    },
+    {
+      "text": "Entrégale la contraseña inicial en persona."
+    }
+  ],
+  "example": "Tesorería prepara pagos y gerencia los aprueba. Así nadie aprueba lo que preparó.",
+  "after": "La persona puede entrar de inmediato.",
+  "missing": "Puedes dejar una suplencia por fechas en vez de cambiar el perfil.",
+  "who": "Quien administra la empresa.",
+  "synonyms": [
+    "usuario",
+    "permiso",
+    "clave",
+    "contraseña",
+    "rol"
+  ]
+}

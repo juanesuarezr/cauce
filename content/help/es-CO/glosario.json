@@ -1,0 +1,129 @@
+{
+  "version": 1,
+  "terms": [
+    {
+      "term": "NIT",
+      "meaning": "Número que identifica a una empresa ante la DIAN.",
+      "example": "900999001 es el NIT ficticio de Río Claro.",
+      "synonyms": [
+        "rut",
+        "identificación"
+      ]
+    },
+    {
+      "term": "CUFE",
+      "meaning": "Código único que prueba que una factura electrónica es la original.",
+      "example": "Dos archivos con el mismo CUFE son la misma factura.",
+      "synonyms": [
+        "código factura"
+      ]
+    },
+    {
+      "term": "reteICA",
+      "meaning": "Parte del pago que el cliente retiene por el impuesto municipal de industria y comercio.",
+      "example": "De $30.000.000, el cliente retiene $200.000 y te entrega un certificado.",
+      "synonyms": [
+        "retención ica",
+        "industria y comercio"
+      ]
+    },
+    {
+      "term": "Retención en la fuente",
+      "meaning": "Parte del pago que se descuenta y se gira a la DIAN a nombre de quien cobra.",
+      "example": "Te retienen $1.800.000. Ese valor ya cuenta como impuesto pagado.",
+      "synonyms": [
+        "retefuente",
+        "descuento"
+      ]
+    },
+    {
+      "term": "PILA",
+      "meaning": "Planilla con la que se pagan salud, pensión y riesgos de los empleados.",
+      "example": "Se paga cada mes en un operador autorizado.",
+      "synonyms": [
+        "seguridad social",
+        "aportes"
+      ]
+    },
+    {
+      "term": "Causación",
+      "meaning": "Registrar un gasto o un ingreso cuando ocurre, aunque el dinero se mueva después.",
+      "example": "La factura de diciembre se registra en diciembre y se paga en enero.",
+      "synonyms": [
+        "causar",
+        "devengo"
+      ]
+    },
+    {
+      "term": "Anticipo",
+      "meaning": "Dinero que se recibe o entrega antes de hacer el trabajo.",
+      "example": "El cliente entrega $20.000.000. Cada acta descuenta una parte.",
+      "synonyms": [
+        "adelanto"
+      ]
+    },
+    {
+      "term": "Abono",
+      "meaning": "Pago de una parte de lo que se debe.",
+      "example": "De $26.200.000 entran $25.000.000. Quedan $1.200.000.",
+      "synonyms": [
+        "pago parcial",
+        "pago incompleto"
+      ]
+    },
+    {
+      "term": "Centro de costo",
+      "meaning": "Área o trabajo que asume un gasto.",
+      "example": "El arriendo va a Administración. Los reactivos van a Laboratorio.",
+      "synonyms": [
+        "área",
+        "departamento"
+      ]
+    },
+    {
+      "term": "Acta",
+      "meaning": "Documento que dice cuánto se ejecutó en un periodo y permite cobrarlo.",
+      "example": "El acta 1 cobra $30.000.000 del contrato.",
+      "synonyms": [
+        "corte",
+        "avance"
+      ]
+    },
+    {
+      "term": "Garantía retenida",
+      "meaning": "Dinero que el cliente guarda hasta el final del contrato.",
+      "example": "De cada acta guarda el 5 % y lo devuelve al liquidar.",
+      "synonyms": [
+        "retenido",
+        "retegarantía"
+      ]
+    },
+    {
+      "term": "Conciliar",
+      "meaning": "Comparar tus libros con el extracto del banco y explicar las diferencias.",
+      "example": "El banco muestra una comisión que faltaba registrar.",
+      "synonyms": [
+        "conciliación",
+        "cuadrar"
+      ]
+    },
+    {
+      "term": "Reverso",
+      "meaning": "Asiento contrario que anula otro sin borrarlo.",
+      "example": "Si un gasto quedó mal, se reversa y se registra bien.",
+      "synonyms": [
+        "anular",
+        "corregir"
+      ]
+    },
+    {
+      "term": "Conformidad",
+      "meaning": "Prueba de que recibiste el bien o servicio.",
+      "example": "Un correo de quien recibió el trabajo.",
+      "synonyms": [
+        "recibido a satisfacción",
+        "acta de recibido"
+      ]
+    }
+  ]
+}

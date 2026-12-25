@@ -1,0 +1,40 @@
+{
+  "id": "copias",
+  "version": 1,
+  "reviewed": "2026-12-25",
+  "routes": [
+    "/ajustes/copias"
+  ],
+  "roles": [],
+  "title": "Hacer una copia de seguridad",
+  "purpose": "Protege tu información si el equipo falla o se pierde.",
+  "needs": [
+    "Una clave larga que guardes aparte.",
+    "Un disco externo, si es posible."
+  ],
+  "steps": [
+    {
+      "text": "Pulsa «Crear una copia» y escribe la clave."
+    },
+    {
+      "text": "Guarda el archivo en otro disco."
+    },
+    {
+      "text": "Usa «Comprobar» para confirmar que abre."
+    },
+    {
+      "text": "Pulsa «Programar copias» para que se hagan solas."
+    }
+  ],
+  "example": "Una copia semanal en un disco externo te deja recuperar todo hasta ese día.",
+  "after": "La copia queda cifrada y comprobada.",
+  "missing": "Sin la clave no se puede abrir. No hay forma de recuperarla.",
+  "who": "Quien administra la empresa.",
+  "synonyms": [
+    "respaldo",
+    "backup",
+    "restaurar",
+    "perdí",
+    "otro equipo"
+  ]
+}

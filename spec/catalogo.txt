@@ -1,0 +1,216 @@
+# id|título para principiantes|comprobación|condición|pantalla
+T001|Revisa los datos básicos de tu empresa|profile:legal_representative,chamber_certificate||/ajustes/empresa
+T002|Actualiza el RUT cuando cambien tus datos|obligation:rut|ob|/impuestos
+T003|Confirma las responsabilidades fiscales de la empresa|profile:regime,vat,withholding_agent,self_withholding,large_taxpayer,vat_period||/ajustes/empresa
+T004|Revisa los registros tributarios de cada municipio|local_registry||/impuestos
+T005|Confirma el grupo contable y las políticas|profile:accounting_group,policies_approved||/ajustes/empresa
+T006|Organiza cuentas y centros de costo|cost_centers||/r/cost-centers
+T007|Comprueba los saldos con los que empiezas|opening||/libros
+T008|Revisa si necesitas revisoría fiscal|profile:statutory_auditor||/ajustes/empresa
+T009|Organiza accesos, firmas y suplencias|profile:access_reviewed||/ajustes/personas
+T010|Completa fechas y responsables de las obligaciones|due_dates||/impuestos
+T011|Comprueba la habilitación para facturar|obligation:enabling|ob|/impuestos
+T012|Vigila la numeración autorizada|obligation:numbering|ob|/impuestos
+T013|Registra cómo se paga cada oferta|offers_terms||/trabajo/ofertas
+T014|Calcula el equipo y el factor de la oferta|offer_math||/trabajo/ofertas
+T015|Incluye terceros, viajes y equipos en la oferta|offer_component:subcontract,travel,supplies||/trabajo/ofertas
+T016|Incluye el costo del laboratorio en la oferta|offer_component:lab||/trabajo/ofertas
+T017|Separa los gastos que el cliente reembolsa|offer_component:reimbursable||/trabajo/ofertas
+T018|Comprueba tarifas y cálculos de la oferta|offer_rates||/trabajo/ofertas
+T019|Incluye pólizas y costos indirectos|offer_component:policy,indirect||/trabajo/ofertas
+T020|Calcula si te alcanza la caja para el proyecto|offer_cash||/trabajo/ofertas
+T021|Reúne la experiencia y el RUP|requirements:experience,rup||/trabajo/ofertas
+T022|Calcula los índices que pide el proceso|indexes||/trabajo/ofertas
+T023|Prepara anexos y certificaciones de la oferta|requirements:annex,certificate||/trabajo/ofertas
+T024|Completa la ficha del contrato|contract_card||/trabajo/proyectos
+T025|Asigna presupuesto y responsables al proyecto|project_budget||/trabajo/proyectos
+T026|Registra hitos de entrega y cobro|milestones||/r/milestones
+T027|Registra cómo se devuelve la garantía|guarantee_terms||/trabajo/proyectos
+T028|Vigila el vencimiento de las pólizas|policies||/r/policies
+T029|Revisa cambios del contrato sin firmar|changes_unsigned||/r/contract-changes
+T030|Define qué clase de anticipo recibiste|advance_basis||/r/advances
+T031|Registra el anticipo en los libros|advances_unposted||/r/advances
+T032|Concilia el uso del anticipo|advance_funds||/r/advances
+T033|Comprueba cuánto anticipo se descuenta en cada acta|advance_amortization||/trabajo/actas
+T034|Aprueba las horas de la semana|time_unapproved||/r/time-entries
+T035|Comprueba el personal autorizado por el cliente|staff||/r/staff
+T036|Comprueba que las actas no pasen del contrato|claims_math||/trabajo/actas
+T037|Sigue los entregables pendientes|deliverables||/r/milestones
+T038|Consigue la aceptación del trabajo|acceptance||/trabajo/actas
+T039|Revisa los gastos por reembolsar|reimbursables||/r/expenses
+T040|Estima cuánto falta para terminar|cost_to_complete||/trabajo/proyectos
+T041|Compara avance, cobro y dinero recibido|measures_gap||/trabajo/proyectos
+T042|Registra el ingreso según el avance|recognition||/r/recognitions
+T043|Detecta contratos que darían pérdida|onerous||/trabajo/proyectos
+T044|Reúne los requisitos de la cuenta de cobro|client_file:all||/r/contract-documents
+T045|Prepara la certificación de aportes|contributions_certificate||/r/contract-documents
+T046|Completa el expediente de SECOP II|client_file:secop||/r/contract-documents
+T047|Completa el expediente de SIIF Nación|client_file:siif||/r/contract-documents
+T048|Consigue los soportes de estampillas|stamps||/r/deductions
+T049|Comprueba el acuerdo del consorcio|venture_members||/r/ventures
+T050|Define quién factura en el consorcio|venture_protocol||/r/ventures
+T051|Concilia los aportes del consorcio|venture_reports:balances||/r/venture-reports
+T052|Registra tu parte del consorcio|venture_reports:||/r/venture-reports
+T053|Liquida el acuerdo del consorcio|venture_settle||/r/ventures
+T054|Define quién paga cada orden|order_payer||/trabajo/ordenes
+T055|Conecta cada orden con sus muestras|order_links||/trabajo/ordenes
+T056|Termina las cotizaciones pendientes|quotes||/trabajo/cotizaciones
+T057|Define qué se cobra en cada orden|order_prices||/trabajo/ordenes
+T058|Confirma el alcance técnico de lo ofrecido|quote_scope:||/trabajo/cotizaciones
+T059|Confirma la autorización para agua de consumo|quote_scope:drinking||/trabajo/cotizaciones
+T060|Ordena los análisis que haces con terceros|outsourcing||/trabajo/ordenes
+T061|Presupuesta las salidas de campo|campaign_budget||/r/campaigns
+T062|Acuerda urgencias, repeticiones y cancelaciones|order_conditions||/trabajo/cotizaciones
+T063|Legaliza el dinero de las salidas|field_advances||/r/advances
+T064|Vincula la cadena de custodia|samples_custody||/r/samples
+T065|Decide qué pasa con muestras rechazadas|samples_exceptions||/r/samples
+T066|Compara lo autorizado con lo reportado|items_mismatch||/trabajo/ordenes
+T067|Registra cuánto cuestan controles y repeticiones|quality_cost||/r/occurrences
+T068|Decide quién paga cada novedad|occurrence_decision||/r/occurrences
+T069|Concilia las facturas de laboratorios externos|third_party_invoices||/r/accruals
+T070|Registra la entrega de los informes|reports_undelivered||/r/reports-lab
+T071|Cobra lo que falta de cada orden|orders_unbilled||/trabajo/ordenes
+T072|Cobra solo lo autorizado por el cliente|lab_exceptions||/trabajo/ordenes
+T073|Lleva el costo del laboratorio al proyecto|internal_transfer||/trabajo/ordenes
+T074|Soporta el muestreo incluido en el proyecto|internal_transfer||/trabajo/ordenes
+T075|Busca trabajos sin cobrar o cobros sin sustento|lab_exceptions||/trabajo/ordenes
+T076|Completa los datos de cada lote|lots||/r/lots
+T077|Confirma unidades de compra y de uso|units||/r/items
+T078|Cuenta el inventario y revisa mínimos|stock_review||/r/stock-counts
+T079|Da de baja lo vencido|expired||/r/lots
+T080|Completa la hoja de vida de los equipos|equipment_card||/r/equipment
+T081|Programa calibraciones y mantenimientos|maintenance:||/r/maintenance
+T082|Presupuesta auditorías y ensayos de aptitud|maintenance:audit,proficiency||/r/maintenance
+T083|Concilia la entrega de residuos|waste||/r/waste
+T084|Revisa si debes reportar en el registro ambiental|obligation:environmental|ob|/impuestos
+T085|Completa el costo de cada orden|order_cost_gaps||/trabajo/ordenes
+T086|Reparte los costos compartidos de las rutas|shared_costs||/r/allocations
+T087|Asigna el costo de los equipos|equipment_cost||/r/equipment
+T088|Compara lo previsto con lo que costó|order_variance||/informes/lab_margin
+T089|Separa ventas externas y trabajo interno|lab_margin||/informes/lab_margin
+T090|Revisa las órdenes que dieron pérdida|orders_loss||/informes/lab_margin
+T091|Completa los datos para facturar|invoice_data:party,origin||/dinero/por-cobrar
+T092|Confirma la fecha del servicio que facturas|invoice_data:operation_date||/dinero/por-cobrar
+T093|Documenta cómo se calculó el IVA|invoice_data:vat_basis||/dinero/por-cobrar
+T094|Documenta el IVA del análisis de agua|invoice_lab_vat||/dinero/por-cobrar
+T095|Revisa cuándo se causa el IVA|invoice_data:operation_date,vat_basis||/dinero/por-cobrar
+T096|Define la retención que hará el cliente|invoice_withholding||/dinero/por-cobrar
+T097|Emite las facturas que están listas|invoices_state:to_issue||/dinero/por-cobrar
+T098|Confirma la validación de las facturas|invoices_state:fiscal||/dinero/por-cobrar
+T099|Registra la entrega de las facturas|invoices_state:delivery||/dinero/por-cobrar
+T100|Radica las facturas ante el cliente|invoices_state:filing||/dinero/por-cobrar
+T101|Atiende las facturas devueltas|invoices_state:returned||/dinero/por-cobrar
+T102|Contabiliza las notas de corrección|notes||/r/notes
+T103|Transmite lo facturado en contingencia|invoices_state:contingency||/dinero/por-cobrar
+T104|Registra las facturas en los libros|invoices_state:unposted||/dinero/por-cobrar
+T105|Revisa las facturas vencidas|overdue||/dinero/por-cobrar
+T106|Haz seguimiento a los cobros|collection||/dinero/por-cobrar
+T107|Comprueba si el cliente pagó completo|expected_cash||/dinero/por-cobrar
+T108|Identifica cada descuento del cliente|deduction_support||/r/deductions
+T109|Aplica los pagos que recibiste|bank_open:in||/dinero/bancos
+T110|Aclara las consignaciones sin identificar|bank_open:unidentified||/dinero/bancos
+T111|Pide los certificados de retención|customer_certificates||/r/deductions
+T112|Reclama las garantías que ya se pueden cobrar|guarantees_due||/r/deductions
+T113|Concilia las facturas que cediste|assignments||/dinero/por-cobrar
+T114|Evalúa la cartera difícil de cobrar|impairment||/dinero/por-cobrar
+T115|Verifica proveedores y sus cuentas|suppliers||/r/party-accounts
+T116|Revisa las facturas que llegaron|documents||/pendientes
+T117|Confirma que recibiste lo que te cobran|bills:conformity||/dinero/por-pagar
+T118|Registra el acuse de las compras a crédito|bills:acks||/dinero/por-pagar
+T119|Resuelve los reclamos a proveedores|bills:disputes||/dinero/por-pagar
+T120|Confirma si el proveedor debe facturar|bills:must_invoice||/dinero/por-pagar
+T121|Prepara el documento soporte de compras|bills:support_document||/dinero/por-pagar
+T122|Revisa los aportes de independientes|bills:contractors||/dinero/por-pagar
+T123|Calcula las retenciones a proveedores|bills:withholding||/dinero/por-pagar
+T124|Registra los gastos en los libros|bills:unposted||/dinero/por-pagar
+T125|Define si el IVA se puede descontar|bills:vat||/dinero/por-pagar
+T126|Cruza anticipos y notas de proveedores|supplier_advances||/r/advances
+T127|Revisa las compras en el exterior|bills:foreign||/dinero/por-pagar
+T128|Organiza los pagos de la semana|payables_due||/dinero/por-pagar
+T129|Revisa alertas antes de pagar|payments:alerts||/dinero/pagos
+T130|Aprueba los pagos preparados|payments:approval||/dinero/pagos
+T131|Confirma los pagos enviados|payments:unconfirmed||/dinero/pagos
+T132|Cuadra bancos y libros|bank_balance||/dinero/bancos
+T133|Explica los consumos de las tarjetas|bank_open:card||/dinero/bancos
+T134|Cuenta la caja menor y legaliza gastos|cash_count||/r/cash-counts
+T135|Concilia préstamos y cuotas|loans||/r/loans
+T136|Depura las cuentas por pagar|suppliers_statement||/dinero/por-pagar
+T137|Completa los datos de cada empleado|employees|emp|/nomina
+T138|Aprueba las novedades del mes|payroll_events:|emp|/nomina
+T139|Calcula la nómina del mes|payroll_stage:simulated|emp|/nomina
+T140|Revisa y aprueba la nómina|payroll_stage:approved|emp|/nomina
+T141|Paga la nómina y entrega desprendibles|payroll_stage:posted|emp|/nomina
+T142|Comprueba la regla de aportes|rule_available:payroll.health_employer|emp|/r/rules
+T143|Registra la planilla de aportes pagada|payroll_stage:pila|emp|/nomina
+T144|Registra el soporte de nómina electrónica|payroll_stage:electronic|emp|/nomina
+T145|Corrige novedades de nómina electrónica|payroll_stage:electronic|emp|/nomina
+T146|Registra las prestaciones del mes|benefits|emp|/nomina
+T147|Liquida y paga la prima|obligation:prima|ob|/impuestos
+T148|Liquida los intereses a las cesantías|obligation:severance_interest|ob|/impuestos
+T149|Consigna las cesantías|obligation:severance|ob|/impuestos
+T150|Revisa vacaciones e incapacidades|absences|emp|/nomina
+T151|Completa la liquidación de quienes se retiran|exits|emp|/nomina
+T152|Entrega certificados laborales|obligation:certificates|ob|/impuestos
+T153|Compara lo que recibió la DIAN con tus libros|electronic_cross||/informes/taxes
+T154|Comprueba la regla de autorretención|rule_available:tax.self_withholding|f:self_withholding|/r/rules
+T155|Prepara la declaración de retenciones|obligation:withholding|f:withholding_agent|/impuestos
+T156|Concilia el IVA del periodo|rule_available:tax.vat_services|f:vat|/informes/taxes
+T157|Prepara la declaración de IVA|obligation:vat|f:vat|/impuestos
+T158|Prepara los anticipos del SIMPLE|obligation:simple|f:regime=simple|/impuestos
+T159|Comprueba firmas y acuses de lo presentado|obligation:vat,withholding,income,ica,reteica,simple|ob|/impuestos
+T160|Expide los certificados a proveedores|supplier_certificates|f:withholding_agent|/impuestos
+T161|Prepara la conciliación fiscal|obligation:fiscal_reconciliation|ob|/impuestos
+T162|Documenta el cálculo de la renta|decision:estimate|f:regime=ordinary|/r/corporate-acts
+T163|Presenta la declaración de renta|obligation:income|f:regime=ordinary|/impuestos
+T164|Revisa activos en el exterior y vinculados|obligation:foreign_assets|f:foreign_assets|/impuestos
+T165|Revisa qué debes informar en exógena|obligation:exogenous|ob|/impuestos
+T166|Prepara y registra la exógena|obligation:exogenous|ob|/impuestos
+T167|Atiende requerimientos de la DIAN|obligation:request|ob|/impuestos
+T168|Confirma dónde se prestó cada servicio|territory||/dinero/por-cobrar
+T169|Comprueba la regla de ICA de cada municipio|rule_available:tax.ica||/r/rules
+T170|Concilia los ingresos por municipio|territory||/informes/taxes
+T171|Prepara la declaración de ICA|obligation:ica|ob|/impuestos
+T172|Prepara la retención de ICA|obligation:reteica|ob|/impuestos
+T173|Prepara la información exógena municipal|obligation:local_exogenous|ob|/impuestos
+T174|Controla predial, vehículos y otros tributos|obligation:property|ob|/impuestos
+T175|Pide los soportes que faltan del mes|cutoff||/cierre
+T176|Comprueba que los libros cuadren|integrity||/libros
+T177|Revisa los anticipos abiertos|advances_open||/r/advances
+T178|Registra la depreciación del mes|depreciation||/r/depreciations
+T179|Registra la tasa de cambio de cierre|fx||/r/fx-rates
+T180|Documenta deterioros y contingencias|decision:estimate||/r/corporate-acts
+T181|Asigna los gastos administrativos|indirect||/informes/pnl
+T182|Prepara los resultados del mes|results||/informes/pnl
+T183|Revisa la caja de las próximas semanas|cash_position||/informes/cash
+T184|Cierra el mes|period_open||/cierre
+T185|Explica el saldo final de cada contrato|project_final:balance||/trabajo/proyectos
+T186|Confirma que no falten costos del proyecto|project_final:costs||/trabajo/proyectos
+T187|Cruza cuentas finales con el cliente|project_final:accounts||/trabajo/proyectos
+T188|Adjunta el acta de liquidación|project_final:deed||/trabajo/proyectos
+T189|Pide la certificación de experiencia|project_final:experience||/trabajo/proyectos
+T190|Aprende del resultado final del proyecto|project_final:result||/informes/projects
+T191|Confirma saldos e inventario del año|integrity||/libros
+T192|Evalúa la continuidad del negocio|decision:estimate||/r/corporate-acts
+T193|Registra el impuesto de renta del año|decision:estimate||/r/corporate-acts
+T194|Prepara los estados financieros|results||/informes/balance_sheet
+T195|Revisa si debes consolidar|profile:group_control||/ajustes/empresa
+T196|Certifica los estados financieros|decision:certification,opinion||/r/corporate-acts
+T197|Prepara el informe de gestión|decision:minutes||/r/corporate-acts
+T198|Registra las decisiones de la asamblea|decision:minutes,dividends,reserve,capital||/r/corporate-acts
+T199|Renueva la matrícula mercantil|obligation:mercantile|ob|/impuestos
+T200|Renueva el RUP|obligation:rup|ob|/impuestos
+T201|Prepara informes para supervisores|obligation:supervisor|ob|/impuestos
+T202|Deposita los estados financieros|obligation:deposit|ob|/impuestos
+T203|Identifica a los beneficiarios finales|profile:beneficial_owners||/ajustes/empresa
+T204|Revisa cambios en beneficiarios finales|obligation:beneficial_owner|ob|/impuestos
+T205|Define cómo conservas tus archivos|profile:archive_policy||/ajustes/empresa
+T206|Encuentra registros sin soporte|missing_support||/dinero/por-pagar
+T207|Revisa accesos y copias de seguridad|access||/ajustes/copias
+T208|Atiende visitas y requerimientos|obligation:request|ob|/impuestos
+T209|Soporta las certificaciones contables|decision:certification|act:certification|/r/corporate-acts
+T210|Atiende tu programa de cumplimiento|obligation:compliance_program|f:compliance_program|/impuestos
+T211|Completa el costo de lo que importas|bills:foreign||/dinero/por-pagar
+T212|Revisa las obligaciones cambiarias|obligation:exchange|f:exchange|/impuestos
+T213|Sustenta los servicios al exterior|foreign_sales||/dinero/por-cobrar
+T214|Revisa los soportes de seguridad en el trabajo|obligation:safety|ob|/impuestos
+T215|Comprueba si cambiaron las reglas|rules_review||/r/rules

@@ -1,0 +1,9 @@
+.git
+.venv
+**/node_modules
+build
+dist
+apps/web/dist
+.datos
+.datos-demo
+.env

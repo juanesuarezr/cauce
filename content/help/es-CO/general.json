@@ -1,0 +1,36 @@
+{
+  "id": "general",
+  "version": 1,
+  "reviewed": "2026-12-25",
+  "routes": [
+    "*"
+  ],
+  "roles": [],
+  "title": "Usar Cauce",
+  "purpose": "Registra una vez cada operación y sigue su recorrido hasta los libros.",
+  "needs": [
+    "Buscar por nombre, NIT, valor o número."
+  ],
+  "steps": [
+    {
+      "text": "Pulsa «Crear» para registrar algo nuevo.",
+      "target": "crear-general"
+    },
+    {
+      "text": "Usa la búsqueda para encontrar un registro."
+    },
+    {
+      "text": "Mira el historial de un registro para saber quién lo cambió."
+    }
+  ],
+  "example": "Busca «35.700.000» y aparece la factura por ese valor.",
+  "after": "Lo confirmado no se borra. Se corrige con otro registro enlazado.",
+  "missing": "Guarda el borrador y sigue después.",
+  "who": "Quien administra la empresa.",
+  "synonyms": [
+    "buscar",
+    "crear",
+    "ayuda",
+    "cómo"
+  ]
+}

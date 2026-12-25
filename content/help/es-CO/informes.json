@@ -1,0 +1,38 @@
+{
+  "id": "informes",
+  "version": 1,
+  "reviewed": "2026-12-25",
+  "routes": [
+    "/informes",
+    "/informes/:key"
+  ],
+  "roles": [],
+  "title": "Entender un informe",
+  "purpose": "Cada valor se abre hasta el documento que lo explica.",
+  "needs": [
+    "Elegir las fechas."
+  ],
+  "steps": [
+    {
+      "text": "Elige las fechas del informe."
+    },
+    {
+      "text": "Pulsa un valor para ver la lista que lo suma."
+    },
+    {
+      "text": "Abre un registro y vuelve con la ruta de arriba."
+    }
+  ],
+  "example": "El resultado de un proyecto: ingresos de $30.000.000 menos costos de $1.950.000 deja $28.050.000.",
+  "after": "Nada cambia. Puedes exportar lo que ves.",
+  "missing": "Si falta un costo, busca los gastos que esperan aprobación.",
+  "who": "Contabilidad.",
+  "synonyms": [
+    "resultado",
+    "ganancia",
+    "margen",
+    "utilidad",
+    "balance",
+    "pérdida"
+  ]
+}

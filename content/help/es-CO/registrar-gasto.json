@@ -1,0 +1,47 @@
+{
+  "id": "registrar-gasto",
+  "version": 1,
+  "reviewed": "2026-12-25",
+  "routes": [
+    "/pendientes",
+    "/documentos/:id"
+  ],
+  "roles": [],
+  "title": "Registrar un gasto",
+  "purpose": "Convierte la factura de un proveedor en un gasto revisado, sin repetirlo.",
+  "needs": [
+    "El XML, el PDF o una foto de la factura.",
+    "El proyecto, la orden o el área que asume el gasto."
+  ],
+  "steps": [
+    {
+      "text": "Pulsa «Elegir archivo» y busca la factura.",
+      "target": "subir-factura"
+    },
+    {
+      "text": "Compara cada dato con el original.",
+      "target": "revisar-datos"
+    },
+    {
+      "text": "Elige qué proyecto, orden o área asume el gasto.",
+      "target": "revisar-datos"
+    },
+    {
+      "text": "Pulsa «Guardar el gasto». Luego adjunta la conformidad y envíalo a revisión.",
+      "target": "revisar-datos"
+    }
+  ],
+  "example": "Factura TA-1048 por $4.200.000 más $798.000 de IVA. El total es $4.998.000.",
+  "after": "Se crea un gasto en borrador. No es una deuda hasta que contabilidad lo aprueba.",
+  "missing": "Déjalo guardado en borrador. Si no lees un valor, pide el XML al proveedor.",
+  "who": "Contabilidad aprueba. Quien recibió el trabajo da la conformidad.",
+  "synonyms": [
+    "factura de compra",
+    "cuenta de cobro",
+    "proveedor",
+    "subir factura",
+    "plata que sale",
+    "recibo",
+    "soporte"
+  ]
+}

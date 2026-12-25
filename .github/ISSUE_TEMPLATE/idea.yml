@@ -1,0 +1,6 @@
+name: Propuesta de mejora
+description: Algo que Cauce debería hacer o hacer mejor
+body:
+  - { type: textarea, id: problema, attributes: { label: "Qué intenta lograr la persona y qué se lo impide", description: "Usa solo datos inventados" }, validations: { required: true } }
+  - { type: textarea, id: propuesta, attributes: { label: "Qué propones" }, validations: { required: true } }
+  - { type: checkboxes, id: aporte, attributes: { label: "Aporte", options: [{ label: "Quiero hacerlo yo" }] } }

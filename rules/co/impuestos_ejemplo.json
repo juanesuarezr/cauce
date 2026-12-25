@@ -1,0 +1,247 @@
+{
+ "note": "Valores ficticios para practicar. Ninguno acredita una tarifa vigente.",
+ "rules": [
+  {
+   "key": "tax.withholding_services",
+   "number": "ejemplo-2025",
+   "title": "Retención por servicios",
+   "jurisdiction": "Ejemplo",
+   "authority": "Cauce, conjunto de práctica",
+   "section": "Valor de ejemplo, no es una tarifa vigente",
+   "valid_from": "2025-01-01",
+   "valid_to": "2025-12-31",
+   "status": "example",
+   "requires": [
+    "base"
+   ],
+   "applies": {},
+   "formula": {
+    "if": [
+     {
+      "gte": [
+       {
+        "var": "base"
+       },
+       {
+        "num": "100000"
+       }
+      ]
+     },
+     {
+      "mul": [
+       {
+        "var": "base"
+       },
+       {
+        "num": "0.04"
+       }
+      ]
+     },
+     {
+      "num": "0"
+     }
+    ]
+   },
+   "rounding": "peso",
+   "exceptions": "Solo para practicar. Una empresa real necesita su propia versión con fuente oficial validada.",
+   "examples": [
+    {
+     "facts": {
+      "base": "99999"
+     },
+     "result": "0",
+     "applies": true
+    },
+    {
+     "facts": {
+      "base": "100000"
+     },
+     "result": "4000",
+     "applies": true
+    },
+    {
+     "facts": {
+      "base": "100001"
+     },
+     "result": "4000",
+     "applies": true
+    }
+   ]
+  },
+  {
+   "key": "tax.withholding_services",
+   "number": "ejemplo-2026",
+   "title": "Retención por servicios",
+   "jurisdiction": "Ejemplo",
+   "authority": "Cauce, conjunto de práctica",
+   "section": "Valor de ejemplo, no es una tarifa vigente",
+   "valid_from": "2026-01-01",
+   "valid_to": "2026-12-31",
+   "status": "example",
+   "requires": [
+    "base"
+   ],
+   "applies": {},
+   "formula": {
+    "if": [
+     {
+      "gte": [
+       {
+        "var": "base"
+       },
+       {
+        "num": "100000"
+       }
+      ]
+     },
+     {
+      "mul": [
+       {
+        "var": "base"
+       },
+       {
+        "num": "0.06"
+       }
+      ]
+     },
+     {
+      "num": "0"
+     }
+    ]
+   },
+   "rounding": "peso",
+   "exceptions": "Solo para practicar. Una empresa real necesita su propia versión con fuente oficial validada.",
+   "examples": [
+    {
+     "facts": {
+      "base": "99999"
+     },
+     "result": "0",
+     "applies": true
+    },
+    {
+     "facts": {
+      "base": "100000"
+     },
+     "result": "6000",
+     "applies": true
+    },
+    {
+     "facts": {
+      "base": "100001"
+     },
+     "result": "6000",
+     "applies": true
+    }
+   ]
+  },
+  {
+   "key": "tax.vat_services",
+   "number": "ejemplo-1",
+   "title": "IVA de servicios",
+   "jurisdiction": "Ejemplo",
+   "authority": "Cauce, conjunto de práctica",
+   "section": "Valor de ejemplo, no es una tarifa vigente",
+   "valid_from": "2025-01-01",
+   "valid_to": null,
+   "status": "example",
+   "requires": [
+    "base"
+   ],
+   "applies": {},
+   "formula": {
+    "mul": [
+     {
+      "var": "base"
+     },
+     {
+      "num": "0.19"
+     }
+    ]
+   },
+   "rounding": "peso",
+   "exceptions": "Solo para practicar. Una empresa real necesita su propia versión con fuente oficial validada.",
+   "examples": [
+    {
+     "facts": {
+      "base": "30000000"
+     },
+     "result": "5700000",
+     "applies": true
+    }
+   ]
+  },
+  {
+   "key": "tax.ica",
+   "number": "ejemplo-1",
+   "title": "ICA de servicios",
+   "jurisdiction": "Ejemplo",
+   "authority": "Cauce, conjunto de práctica",
+   "section": "Valor de ejemplo, no es una tarifa vigente",
+   "valid_from": "2025-01-01",
+   "valid_to": null,
+   "status": "example",
+   "requires": [
+    "base"
+   ],
+   "applies": {},
+   "formula": {
+    "mul": [
+     {
+      "var": "base"
+     },
+     {
+      "num": "0.01"
+     }
+    ]
+   },
+   "rounding": "peso",
+   "exceptions": "Solo para practicar. Una empresa real necesita su propia versión con fuente oficial validada.",
+   "examples": [
+    {
+     "facts": {
+      "base": "20000000"
+     },
+     "result": "200000",
+     "applies": true
+    }
+   ]
+  },
+  {
+   "key": "tax.self_withholding",
+   "number": "ejemplo-1",
+   "title": "Autorretención de renta",
+   "jurisdiction": "Ejemplo",
+   "authority": "Cauce, conjunto de práctica",
+   "section": "Valor de ejemplo, no es una tarifa vigente",
+   "valid_from": "2025-01-01",
+   "valid_to": null,
+   "status": "example",
+   "requires": [
+    "base"
+   ],
+   "applies": {},
+   "formula": {
+    "mul": [
+     {
+      "var": "base"
+     },
+     {
+      "num": "0.011"
+     }
+    ]
+   },
+   "rounding": "peso",
+   "exceptions": "Solo para practicar. Una empresa real necesita su propia versión con fuente oficial validada.",
+   "examples": [
+    {
+     "facts": {
+      "base": "1000000"
+     },
+     "result": "11000",
+     "applies": true
+    }
+   ]
+  }
+ ]
+}

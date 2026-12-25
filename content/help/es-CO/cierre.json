@@ -1,0 +1,36 @@
+{
+  "id": "cierre",
+  "version": 1,
+  "reviewed": "2026-12-25",
+  "routes": [
+    "/cierre"
+  ],
+  "roles": [],
+  "title": "Cerrar el mes",
+  "purpose": "Comprueba el mes por etapas y lo protege contra cambios.",
+  "needs": [
+    "Bancos conciliados.",
+    "Gastos y ventas del mes aprobados."
+  ],
+  "steps": [
+    {
+      "text": "Abre cada etapa y resuelve los casos que bloquean."
+    },
+    {
+      "text": "Marca la etapa como revisada."
+    },
+    {
+      "text": "Gerencia aprueba el cierre."
+    }
+  ],
+  "example": "Al cerrar noviembre se guarda una foto de los saldos. Si alguien reabre el mes, puedes comparar ambos.",
+  "after": "Nadie puede registrar con fecha de ese mes. Una corrección entra en el mes abierto.",
+  "missing": "Deja la etapa sin marcar y asigna el caso a quien tenga el dato.",
+  "who": "Contabilidad revisa. Gerencia cierra.",
+  "synonyms": [
+    "cierre",
+    "mes",
+    "periodo cerrado",
+    "corrección"
+  ]
+}

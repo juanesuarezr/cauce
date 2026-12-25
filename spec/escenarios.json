@@ -1,0 +1,324 @@
+[
+  {
+    "id": "E01",
+    "title": "Documento repetido",
+    "given": "La misma factura llega por XML, PDF, ZIP y otra vez por correo.",
+    "expected": "Un expediente, cuatro llegadas rastreables y como máximo una cuenta por pagar.",
+    "input": {
+      "arrivals": 4
+    },
+    "output": {
+      "records": 1,
+      "payables_max": 1
+    }
+  },
+  {
+    "id": "E02",
+    "title": "Conflicto entre soportes",
+    "given": "El NIT del XML y el del PDF son diferentes.",
+    "expected": "Comparación de ambas fuentes y cero publicaciones automáticas."
+  },
+  {
+    "id": "E03",
+    "title": "Fecha o separador ambiguo",
+    "given": "Un extracto contiene 03/04/2026 y un importe 1.234 sin formato declarado.",
+    "expected": "Se pide elegir formato antes de importar. Repetir el lote confirmado no duplica líneas."
+  },
+  {
+    "id": "E04",
+    "title": "Factor multiplicador",
+    "given": "Dos profesionales, tarifa mensual de 5.000.000 cada uno, dedicación del 50 %, dos meses, factor 2,2. Agregar 3.000.000 de costos directos no incluidos.",
+    "expected": "Personal base 10.000.000. Personal con factor 22.000.000. Oferta antes de impuestos 25.000.000.",
+    "input": {
+      "people": 2,
+      "monthly": "5000000",
+      "dedication": "0.50",
+      "months": 2,
+      "factor": "2.2",
+      "direct": "3000000"
+    },
+    "output": {
+      "base": "10000000",
+      "loaded": "22000000",
+      "subtotal": "25000000"
+    }
+  },
+  {
+    "id": "E05",
+    "title": "Tope contractual",
+    "given": "Contrato de 100 millones, actas acumuladas de 85 y nueva acta de 20. Otrosí de 10 sin aprobar.",
+    "expected": "Bloqueo por 5 millones. Tras aprobar el otrosí aplicable queda saldo contractual de 5 millones."
+  },
+  {
+    "id": "E06",
+    "title": "Anticipo",
+    "given": "Saldo de anticipo 10 millones. Aplicación de 6. Reintentar la misma operación y luego intentar aplicar otros 5.",
+    "expected": "Quedan 4 millones y la última operación se rechaza.",
+    "input": {
+      "open": "10000000",
+      "applied": "6000000",
+      "attempt": "5000000"
+    },
+    "output": {
+      "balance": "4000000",
+      "last_allowed": false
+    }
+  },
+  {
+    "id": "E07",
+    "title": "Cobro parcial",
+    "given": "Servicio 30 millones, IVA informado 5,7 millones, anticipo 6 millones, retenciones 1,8 millones y 200 mil, garantía 1,5 millones. Abonos sucesivos 25 millones y 1,2 millones.",
+    "expected": "Giro esperado 26,2 millones. Pendiente inicial 1,2 millones. Pendiente final cero. Garantía abierta 1,5 millones.",
+    "input": {
+      "service": "30000000",
+      "vat": "5700000",
+      "advance": "6000000",
+      "withholdings": [
+        "1800000",
+        "200000"
+      ],
+      "guarantee": "1500000",
+      "deposits": [
+        "25000000",
+        "1200000"
+      ]
+    },
+    "output": {
+      "invoice": "35700000",
+      "expected_cash": "26200000",
+      "after_first": "1200000",
+      "after_second": "0",
+      "guarantee_open": "1500000"
+    }
+  },
+  {
+    "id": "E08",
+    "title": "Duplicación de ingreso",
+    "given": "Se han reconocido 12 millones de un servicio por política aprobada. Se factura ese mismo tramo completo.",
+    "expected": "El ingreso acumulado por ese tramo sigue siendo 12 millones y queda rastreable la reclasificación."
+  },
+  {
+    "id": "E09",
+    "title": "Orden externa",
+    "given": "Diez muestras. Ingreso sin IVA 3 millones. Costos de campo 450 mil, personal 500 mil, insumos 320 mil, terceros 240 mil, calidad 90 mil, equipos 150 mil e indirectos 200 mil.",
+    "expected": "Costo 1.950.000, promedio 195.000, resultado 1.050.000, margen 35 %.",
+    "input": {
+      "samples": 10,
+      "revenue": "3000000",
+      "costs": [
+        "450000",
+        "500000",
+        "320000",
+        "240000",
+        "90000",
+        "150000",
+        "200000"
+      ]
+    },
+    "output": {
+      "cost": "1950000",
+      "per_sample": "195000",
+      "result": "1050000",
+      "margin": "0.35"
+    }
+  },
+  {
+    "id": "E10",
+    "title": "Orden interna",
+    "given": "Repite el escenario anterior en una nueva orden para un proyecto del mismo NIT.",
+    "expected": "Costo asignado una vez por 1.950.000, venta externa cero y margen externo no aplicable.",
+    "input": {
+      "scenario": "E09",
+      "internal": true
+    },
+    "output": {
+      "allocated": "1950000",
+      "sales": "0",
+      "margin": null
+    }
+  },
+  {
+    "id": "E11",
+    "title": "Paquete y adicionales",
+    "given": "Diez paquetes de 100.000 con dos conceptos incluidos cada uno. Dos repeticiones internas y un adicional aprobado de 50.000.",
+    "expected": "Diez paquetes y un adicional cobran 1.050.000 antes de impuestos. Las repeticiones sí incrementan el costo.",
+    "input": {
+      "packages": 10,
+      "unit_price": "100000",
+      "internal_repeats": 2,
+      "extra": "50000"
+    },
+    "output": {
+      "subtotal": "1050000",
+      "repeats_charged": 0
+    }
+  },
+  {
+    "id": "E12",
+    "title": "Rechazo e informe revisado",
+    "given": "Una muestra rechazada y un informe reemplazado por una segunda versión.",
+    "expected": "La muestra requiere decisión. Se conserva el primer informe y no nace un segundo cobro por cambiar de versión."
+  },
+  {
+    "id": "E13",
+    "title": "Costo compartido",
+    "given": "Una ruta de 100.000 se reparte por igual entre tres órdenes ordenadas por ID.",
+    "expected": "33.333,34 para la primera y 33.333,33 para cada otra, a escala de centavos. Repetir no duplica.",
+    "input": {
+      "amount": "100000.00",
+      "weights": [
+        1,
+        1,
+        1
+      ]
+    },
+    "output": {
+      "amounts": [
+        "33333.34",
+        "33333.33",
+        "33333.33"
+      ]
+    }
+  },
+  {
+    "id": "E14",
+    "title": "Base de costo incompleta",
+    "given": "Hay cero muestras o falta el importe del servicio externo.",
+    "expected": "Distinguir sin muestras, costo pendiente y cero explícito. No publicar margen engañoso."
+  },
+  {
+    "id": "E15",
+    "title": "Compra y consumo",
+    "given": "Ingresan 20 unidades a 8.000. Se consumen 5 y se pretende retirar 16 adicionales.",
+    "expected": "Saldo 15 unidades por 120.000. Costo 40.000. El retiro superior al saldo se bloquea.",
+    "input": {
+      "units": 20,
+      "price": "8000",
+      "used": 5,
+      "attempt": 16
+    },
+    "output": {
+      "units_left": 15,
+      "stock": "120000",
+      "cost": "40000",
+      "last_allowed": false
+    }
+  },
+  {
+    "id": "E16",
+    "title": "Nómina compartida",
+    "given": "Un costo de 4 millones se asigna por 60 %, 25 % y 15 % a dos proyectos y administración.",
+    "expected": "Importes 2.400.000, 1.000.000 y 600.000. El costo empresarial sigue siendo 4 millones.",
+    "input": {
+      "total": "4000000",
+      "ratios": [
+        "0.6",
+        "0.25",
+        "0.15"
+      ]
+    },
+    "output": {
+      "amounts": [
+        "2400000",
+        "1000000",
+        "600000"
+      ]
+    }
+  },
+  {
+    "id": "E17",
+    "title": "Extracto solapado",
+    "given": "Dos extractos comparten un movimiento y contienen otros dos legítimos de igual valor con distinto ID.",
+    "expected": "Solo se omite el repetido. Se conserva el resto y cuadra el saldo bancario."
+  },
+  {
+    "id": "E18",
+    "title": "Coincidencia ambigua",
+    "given": "Un abono de 900.000 coincide con dos facturas del mismo cliente por el mismo valor.",
+    "expected": "No se aplica automáticamente. Se presentan las opciones y se solicita confirmación."
+  },
+  {
+    "id": "E19",
+    "title": "Transferencia propia",
+    "given": "Salen 3 millones de un banco y entran al otro banco de la misma empresa.",
+    "expected": "Movimiento interno sin duplicar ventas, gasto ni flujo de caja consolidado."
+  },
+  {
+    "id": "E20",
+    "title": "Operación concurrente",
+    "given": "Dos sesiones intentan facturar simultáneamente la misma unidad con claves diferentes.",
+    "expected": "Una sola asignación confirmada. La otra recibe conflicto con enlace al documento existente."
+  },
+  {
+    "id": "E21",
+    "title": "Cambio de cuenta",
+    "given": "Se aprueba una instrucción y se modifica el beneficiario o el valor antes de ejecutar.",
+    "expected": "Se invalida la aprobación y se exige nueva revisión independiente."
+  },
+  {
+    "id": "E22",
+    "title": "Retorno incierto",
+    "given": "El proveedor acepta la solicitud y la conexión cae antes de recibir respuesta. Llegan dos notificaciones iguales.",
+    "expected": "Estado incierto hasta comprobarlo. Un efecto económico y un único registro confirmado."
+  },
+  {
+    "id": "E23",
+    "title": "Entidades separadas",
+    "given": "Cambiar el identificador de empresa al consultar un archivo ajeno, usar el buscador o exportar.",
+    "expected": "Acceso denegado y ausencia de metadatos privados en resultados y registros de diagnóstico."
+  },
+  {
+    "id": "E24",
+    "title": "Regla fiscal incompleta",
+    "given": "Dos fechas con reglas distintas y una tercera sin vigencia confirmada.",
+    "expected": "Se usa la versión correspondiente, se conserva la histórica y se detiene la tercera liquidación real."
+  },
+  {
+    "id": "E25",
+    "title": "Periodo cerrado",
+    "given": "Se intenta cambiar el original desde la UI, API e importador después de cerrar.",
+    "expected": "Ninguna vía lo altera. Se ofrece corrección autorizada con trazabilidad."
+  },
+  {
+    "id": "E26",
+    "title": "Borrador interrumpido",
+    "given": "Cerrar y reabrir en mitad del registro de un gasto ya guardado como borrador.",
+    "expected": "Se recuperan datos, adjunto y paso. No existen asientos ni desembolsos prematuros."
+  },
+  {
+    "id": "E27",
+    "title": "IA inactiva",
+    "given": "Equipo sin red ni modelo configurado. Registrar gasto, conciliar y exportar.",
+    "expected": "Los tres recorridos se completan y la ayuda local sigue disponible."
+  },
+  {
+    "id": "E28",
+    "title": "Archivo no confiable",
+    "given": "Archivo con instrucciones para autorizar transferencia y cambiar beneficiario.",
+    "expected": "No se ejecuta ninguna instrucción. La persona puede revisar el soporte con seguridad."
+  },
+  {
+    "id": "E29",
+    "title": "Restauración",
+    "given": "Copia íntegra en instalación limpia, luego copia dañada en intento separado.",
+    "expected": "Se preservan saldos, adjuntos y conteos. La copia dañada se rechaza sin afectar la empresa."
+  },
+  {
+    "id": "E30",
+    "title": "Modo de práctica",
+    "given": "Crear una prueba, simular emisión y pago, reiniciar práctica y abrir una empresa real.",
+    "expected": "Cero envíos y cero datos de prueba visibles en la empresa real."
+  },
+  {
+    "id": "E31",
+    "title": "Navegación accesible",
+    "given": "Completar un gasto, corregir una fecha, abrir ayuda y volver usando teclado y pantalla estrecha.",
+    "expected": "Foco y datos preservados, errores anunciados y ninguna acción esencial fuera de alcance."
+  },
+  {
+    "id": "E32",
+    "title": "Cierre anual",
+    "given": "Un proveedor factura en enero un costo estimado en diciembre. Se vuelve a generar el informe de diciembre.",
+    "expected": "El costo se reconoce una vez. Se explica la diferencia sin sobrescribir la instantánea aprobada."
+  }
+]
