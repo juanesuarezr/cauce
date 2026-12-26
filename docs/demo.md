@@ -21,9 +21,7 @@ Cada día a las 3 a. m. el servicio guarda todas las tablas en un archivo cifrad
 El servidor solo tiene la llave que cierra. La que abre está en un archivo de quien administra: **sin ella las copias no sirven**. Guárdala también fuera del computador.
 
 ```sh
-vercel blob list --prefix copias/                             # ver las copias
-vercel blob get copias/FECHA.cauceweb --access private --output copia.cauceweb
-python apps/server/manage.py copia_web comprobar LLAVE copia.cauceweb
+scripts/copia-web LLAVE   # descarga la más reciente y comprueba que la llave la abre
 ```
 
 Para recuperar el servicio: crea una base PostgreSQL vacía, apunta `DATABASE_URL` a ella, ejecuta `manage.py migrate` y luego `manage.py copia_web restaurar LLAVE copia.cauceweb`. Usa el mismo código con el que se hizo la copia. Todo o nada: si algo no coincide, la base queda como estaba.
